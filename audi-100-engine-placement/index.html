@@ -52,18 +52,21 @@
     .masthead__kicker::after { content: ""; height: 1px; background: var(--line); flex: 1; }
     .home { display: inline-flex; align-items: center; gap: var(--medium); text-decoration: none; }
     .home::before { content: ""; width: clamp(24px, 5vw, 56px); height: 3px; background: var(--accent); }
-    .home:hover, .home:focus-visible { color: var(--primary); }
+    .home:hover, .home:focus-visible { color: var(--primary); text-decoration: underline var(--accent); }
+    .masthead .reading-time { margin: 0 0 var(--medium); }
+    .reading-time__duration { color: var(--accent); }
     h1, h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
-    h1 { margin: 0 0 var(--large); font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.02; letter-spacing: .02em; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: .02em; }
     h2 { margin: 0 0 var(--medium); font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.12; }
     p { margin: 0; }
-    .prose > p + p, .feature + .prose { margin-top: var(--medium); }
-    .intro { font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .publish-date { margin: var(--medium) 0 var(--large); }
+    .prose { font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .prose > p + p { margin-top: var(--medium); }
+    .intro { line-height: 1.55; }
     .feature { display: grid; align-items: center; gap: var(--medium); }
-    .feature + .feature, .prose + .feature { margin-top: var(--large); }
     .section { padding-block: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--line); }
     figure { margin: 0; min-width: 0; }
-    .frame, .stat {
+    .frame {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--card-radius);
@@ -73,17 +76,44 @@
     .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .placeholder { padding: 24px; text-align: center; }
     .figure__src { margin-top: var(--small); }
-    .stat { padding: 24px; display: grid; gap: var(--small); align-content: center; }
-    .stat strong { font: 700 clamp(2.5rem, 6vw, 5rem)/1 var(--display); letter-spacing: .02em; }
-    .sources ol { padding-inline-start: 1.5rem; margin: 0; }
-    .sources li + li { margin-top: var(--small); }
+    .sources ol {
+      display: grid;
+      gap: var(--medium);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: source;
+    }
+    .sources li {
+      position: relative;
+      counter-increment: source;
+      padding: var(--medium) 0 var(--medium) 42px;
+      border-top: 1px solid var(--line);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+    .sources li::before {
+      content: counter(source, decimal-leading-zero);
+      position: absolute;
+      top: var(--medium);
+      left: 0;
+      font: .78rem/1.6 var(--display);
+      letter-spacing: .12em;
+      color: var(--accent);
+    }
+    .sources a { color: var(--primary); font-weight: 600; text-decoration-color: rgba(225, 6, 0, .35); }
+    .sources a:hover, .sources a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+    .section.sources { border-bottom: 0; }
+    footer { border-top: 1px solid var(--line); }
     .foot {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: var(--medium);
       padding-block: var(--large);
     }
+    .foot a, .figure__src a { color: var(--accent); }
     .reveal.is-visible { animation: section-in .35s ease-out both; }
     @keyframes section-in {
       from { opacity: 0; transform: translateY(12px); }
@@ -92,9 +122,9 @@
 
     @media (min-width: 850px) {
       .feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--large); }
-      .feature--reverse { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-      .feature--reverse > :first-child { grid-area: 1 / 2; }
-      .feature--reverse > :last-child { grid-area: 1 / 1; }
+    }
+    @media (min-width: 900px) {
+      .sources ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--large); }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal.is-visible { animation: none; }
@@ -107,10 +137,17 @@
       <div class="masthead__kicker">
         <a class="label home" href="../">Blogs by Bhavya Parekh</a>
       </div>
+      <p class="reading-time label" data-reading-time-estimate title="Estimated reading time at 200 words per minute"><span class="reading-time__duration">4 min</span> read</p>
       <h1>Audi’s Far-Engined Era</h1>
+      <p class="publish-date label" data-reading-time-exclude>
+        <time datetime="2026-11-28"><span class="reading-time__duration">November 28th</span>, 2026</time>
+      </p>
       <div class="intro">
         <div class="feature">
-          <p>If you look into the engine bay of an older Audi, you’ll find the engine sitting so far forward, right by your feet, that there’s probably room for another engine behind it.</p>
+          <div class="prose">
+            <p>If you look into the engine bay of an older Audi, you’ll find the engine sitting so far forward, right by your feet, that there’s probably room for another engine behind it.</p>
+            <p>“Why such an unusual position?” I asked myself when I looked at a 1970s Audi 100 at a local classic car show. What was even more surprising was that the engine was sending its power to the front wheels!</p>
+          </div>
           <figure>
             <div class="frame">
               <img id="engine-image" alt="Illustration comparing how far forward the engines sit in two Audi 100s" width="1024" height="768" hidden>
@@ -121,13 +158,6 @@
             </figcaption>
           </figure>
         </div>
-        <div class="feature feature--reverse">
-          <p>“Why such an unusual position?” I asked myself when I looked at a 1970s Audi 100 at a local classic car show. What was even more surprising was that the engine was sending its power to the front wheels!</p>
-          <aside class="stat" data-reading-time-exclude>
-              <strong>1970s</strong>
-              <span class="label">Audi 100 at the classic car show</span>
-            </aside>
-        </div>
       </div>
     </div>
   </header>
@@ -135,9 +165,20 @@
   <main class="wrap">
     <section class="section reveal">
       <h2>Why is it unusual?</h2>
-      <div class="prose">
-        <p>Most cars today are front-wheel drive, which means the engine sends power only to the front wheels. The engine is generally mounted transversely, parallel to the front axle. This keeps things compact and avoids unnecessary components, which helps keep costs down.</p>
-        <p>Audi has stuck with front-wheel drive for decades, unlike its competitors in the same price bracket. Until the 2000s, Audi used an unconventional engine layout. The engine was mounted longitudinally, with the gearbox mounted behind it in the same direction. This setup works well for rear-wheel-drive cars, where power goes directly to the back of the vehicle. But Audi had to send power to the front wheels, so the engine sat well ahead of the front axle, almost hanging in front of it.</p>
+      <div class="feature">
+        <div class="prose">
+          <p>Most cars today are front-wheel drive, which means the engine sends power only to the front wheels. The engine is generally mounted transversely, parallel to the front axle. This keeps things compact and avoids unnecessary components, which helps keep costs down.</p>
+          <p>Audi has stuck with front-wheel drive for decades, unlike its competitors in the same price bracket. Until the 2000s, Audi used an unconventional engine layout. The engine was mounted longitudinally, with the gearbox mounted behind it in the same direction. This setup works well for rear-wheel-drive cars, where power goes directly to the back of the vehicle. But Audi had to send power to the front wheels, so the engine sat well ahead of the front axle, almost hanging in front of it.</p>
+        </div>
+        <figure id="fig-02">
+          <div class="frame">
+            <img src="assets/fig-02-engine-gearbox.png" alt="Annotated Audi 100 Coupé S engine bay showing the engine at the front and the gearbox directly behind it" width="1024" height="768" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="figure__src label">
+            Fig. 2. Engine and gearbox in a modified 1972 Audi 100 Coupé S.
+            Image Source: <a href="#source-engine-swap-depot" aria-label="Source 11, Engine Swap Depot">[11]</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -154,13 +195,13 @@
 
     <section class="section reveal">
       <h2>What finally made them switch?</h2>
-      <div class="prose">
-        <p>Older Audis like the 80 and 100 were praised for their mature, motorway-friendly behaviour compared with their competition at the time. But the setup was front-heavy, which contributed to Audi’s reputation for understeer. In other words, when the front wheels run out of grip in a corner, the car turns less sharply than you expect. Besides steering the vehicle, the front wheels carry almost the entire weight of the powertrain on their own.</p>
-        <p>One can even feel the car’s reluctance to turn when changing lanes at high speeds. Audi’s quattro system has helped reduce understeer as it has evolved over the years, though sometimes even that isn’t enough.</p>
-        <p>For most people, this was hardly a deal-breaker. But it was one of the things that made Audis feel different from equivalent BMWs and Mercedes models when compared back-to-back.</p>
-      </div>
       <div class="feature">
-        <p>In the late 2000s, Audi finally made a major change to the engine placement in the B8 generation of the A4. The engine and gearbox now sat a little farther back relative to the front wheels. The difference can be spotted from the outside where the front wheels now sit closer to the nose because there’s no need to leave room for an entire engine in front of them.</p>
+        <div class="prose">
+          <p>Older Audis like the 80 and 100 were praised for their mature, motorway-friendly behaviour compared with their competition at the time. But the setup was front-heavy, which contributed to Audi’s reputation for understeer. In other words the front wheels run out of grip in a corner sooner than one can expect and the car turns less sharply. This happened because besides steering the vehicle, the front wheels also have to carry almost the entire weight of the powertrain on their own.</p>
+          <p>One can even feel the car’s reluctance to turn when changing lanes at high speeds. Audi’s Quattro All-Wheel-Drive system has helped reduce understeer as it has evolved over the years, though sometimes even that isn’t enough.</p>
+          <p>For most people, this was hardly a deal-breaker. But it was one of the things that made Audis feel different from equivalent BMWs and Mercedes models when compared back-to-back.</p>
+          <p>In the late 2000s, Audi finally made a major change to the engine placement in the B8 generation of the A4. The engine and gearbox now sat a little further back relative to the front wheels. The difference can be spotted from the outside where the front wheels now sit closer to the nose because there’s no need to leave room for an entire engine there.</p>
+        </div>
         <figure id="fig-03">
           <div class="frame">
             <img src="assets/fig-03-b7-b8-comparison.png" alt="Side profiles of the B7 Audi A4 DTM Edition and B8 Audi S4, with markers comparing the distance between the front wheels and the nose" width="1024" height="768" loading="lazy" decoding="async">
@@ -175,38 +216,35 @@
 
     <section class="section reveal">
       <h2>My take</h2>
-      <div class="feature">
-        <p>After building its first front-wheel-drive car with a longitudinal engine in the 1930s, Audi stuck with this formula for decades. Audi even went from a four-cylinder engine to an inline five. The inline six that Mercedes and BMW typically used at the time was deemed too long.</p>
-        <aside class="stat" data-reading-time-exclude>
-              <strong>5</strong>
-              <span class="label">Cylinders in Audi’s inline five</span>
-            </aside>
-      </div>
       <div class="prose">
+        <p>After building its first front-wheel-drive car with a longitudinal engine in the 1930s, Audi stuck with this formula for decades. Audi even went from a four-cylinder engine to an inline five when they needed more power. The inline six that Mercedes and BMW typically used at the time was deemed too long.</p>
         <p>Over time, the drawbacks of this unconventional layout became harder to ignore. Audi kept the same basic layout and evolved it by gradually shifting the engine towards the centre of the car. Today, the difference between Audi’s setup and those of its rivals is less obvious.</p>
       </div>
     </section>
 
     <section class="section sources reveal" id="sources" data-reading-time-exclude>
       <h2>Sources</h2>
-      <ol>
-        <li><a href="https://www.thedrive.com/news/36535/this-1975-audi-100-has-a-rare-engine-layout-thats-uncommon-for-a-reason">The Drive — The 1975 Audi 100’s unusual engine layout</a></li>
-        <li><a href="https://www.quora.com/Why-are-Audi-engines-so-far-forward">Quora — Why are Audi engines so far forward?</a></li>
+      <ol role="list">
+        <li><a href="https://www.thedrive.com/news/36535/this-1975-audi-100-has-a-rare-engine-layout-thats-uncommon-for-a-reason">The Drive - The 1975 Audi 100’s unusual engine layout</a></li>
+        <li><a href="https://www.quora.com/Why-are-Audi-engines-so-far-forward">Quora - Why are Audi engines so far forward?</a></li>
         <li><a href="https://youtu.be/-TFK48ADz-k?si=BvZpASqfYKyvWxPU">AUDI's Package Problem - EXPLAINED | B Sport</a></li>
-        <li><a href="https://www.reddit.com/r/Audi/comments/bvj868/why_are_audis_engines_all_over_the_front_axle/">Reddit — Audi engines and the front axle</a></li>
-        <li><a href="https://www.audiworld.com/forums/a8-s8-d2-platform-discussion-8/weight-distribution-1732229/">AudiWorld — Weight distribution</a></li>
-        <li><a href="https://www.jalopnik.com/1973089/audi-understeer-explained/">Jalopnik — Audi understeer explained</a></li>
-        <li id="source-netcarshow"><a href="https://www.netcarshow.com/audi/1991-100_avant/">NetCarShow — 1991 Audi 100 Avant</a></li>
-        <li id="source-classicar"><a href="https://www.classicargarage.de/archiv/audi-100-s-coupe-1973">ClassicarGarage — 1973 Audi 100 S Coupé</a></li>
-        <li id="source-pistonheads"><a href="https://www.pistonheads.com/news/ph-driven/audi-a4-dtm-edition--ph-used-review/41983">PistonHeads — Audi A4 DTM Edition</a></li>
-        <li id="source-wildsau"><a href="https://wildsau.ca/2012/07/wildsaus-wheelhaus-audi-s4-b8-2011/">Wildsau — 2011 Audi S4 (B8)</a></li>
+        <li><a href="https://www.reddit.com/r/Audi/comments/bvj868/why_are_audis_engines_all_over_the_front_axle/">Reddit - Audi engines and the front axle</a></li>
+        <li><a href="https://www.audiworld.com/forums/a8-s8-d2-platform-discussion-8/weight-distribution-1732229/">AudiWorld - Weight distribution</a></li>
+        <li><a href="https://www.jalopnik.com/1973089/audi-understeer-explained/">Jalopnik - Audi understeer explained</a></li>
+        <li id="source-netcarshow"><a href="https://www.netcarshow.com/audi/1991-100_avant/">NetCarShow - 1991 Audi 100 Avant</a></li>
+        <li id="source-classicar"><a href="https://www.classicargarage.de/archiv/audi-100-s-coupe-1973">ClassicarGarage - 1973 Audi 100 S Coupé</a></li>
+        <li id="source-pistonheads"><a href="https://www.pistonheads.com/news/ph-driven/audi-a4-dtm-edition--ph-used-review/41983">PistonHeads - Audi A4 DTM Edition</a></li>
+        <li id="source-wildsau"><a href="https://wildsau.ca/2012/07/wildsaus-wheelhaus-audi-s4-b8-2011/">Wildsau - 2011 Audi S4 (B8)</a></li>
+        <li id="source-engine-swap-depot"><a href="https://engineswapdepot.com/?attachment_id=79325">Engine Swap Depot - 1972 Audi 100 Coupé S engine bay</a></li>
       </ol>
     </section>
   </main>
 
-  <footer class="wrap foot">
-    <a class="label" href="https://www.linkedin.com/in/bhavyaparekh919/">Connect with me on LinkedIn</a>
-    <span class="label">Webpage theme design from <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a></span>
+  <footer>
+    <div class="wrap foot">
+      <a class="label" href="https://www.linkedin.com/in/bhavyaparekh919/">Connect with me on LinkedIn</a>
+      <span class="label">Webpage theme design from <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a></span>
+    </div>
   </footer>
 
   <script>

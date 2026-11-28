@@ -26,6 +26,12 @@
 
   const words = text.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || [];
   const minutes = Math.max(1, Math.ceil(words.length / 200));
+  const existingDuration = header.querySelector('[data-reading-time-estimate] .reading-time__duration');
+  if (existingDuration) {
+    existingDuration.textContent = `${minutes} min`;
+    return;
+  }
+
   const estimate = document.createElement('p');
   estimate.className = 'reading-time label';
   const duration = document.createElement('span');
