@@ -60,7 +60,7 @@
     .prose > p + p, .feature + .prose { margin-top: var(--medium); }
     .intro { font-size: clamp(1rem, 1.6vw, 1.2rem); }
     .feature { display: grid; align-items: center; gap: var(--medium); }
-    .feature + .feature { margin-top: var(--large); }
+    .feature + .feature, .prose + .feature { margin-top: var(--large); }
     .section { padding-block: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--line); }
     figure { margin: 0; min-width: 0; }
     .frame, .stat {
@@ -158,7 +158,18 @@
         <p>Older Audis like the 80 and 100 were praised for their mature, motorway-friendly behaviour compared with their competition at the time. But the setup was front-heavy, which contributed to Audi’s reputation for understeer. In other words, when the front wheels run out of grip in a corner, the car turns less sharply than you expect. Besides steering the vehicle, the front wheels carry almost the entire weight of the powertrain on their own.</p>
         <p>One can even feel the car’s reluctance to turn when changing lanes at high speeds. Audi’s quattro system has helped reduce understeer as it has evolved over the years, though sometimes even that isn’t enough.</p>
         <p>For most people, this was hardly a deal-breaker. But it was one of the things that made Audis feel different from equivalent BMWs and Mercedes models when compared back-to-back.</p>
+      </div>
+      <div class="feature">
         <p>In the late 2000s, Audi finally made a major change to the engine placement in the B8 generation of the A4. The engine and gearbox now sat a little farther back relative to the front wheels. The difference can be spotted from the outside where the front wheels now sit closer to the nose because there’s no need to leave room for an entire engine in front of them.</p>
+        <figure id="fig-03">
+          <div class="frame">
+            <img src="assets/fig-03-b7-b8-comparison.png" alt="Side profiles of the B7 Audi A4 DTM Edition and B8 Audi S4, with markers comparing the distance between the front wheels and the nose" width="1024" height="768" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="figure__src label">
+            Fig. 3. Front wheel placement on the B7 and B8.
+            Image Source: <a href="#source-pistonheads" aria-label="Source 9, PistonHeads">[9]</a> <a href="#source-wildsau" aria-label="Source 10, Wildsau">[10]</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -187,6 +198,8 @@
         <li><a href="https://www.jalopnik.com/1973089/audi-understeer-explained/">Jalopnik — Audi understeer explained</a></li>
         <li id="source-netcarshow"><a href="https://www.netcarshow.com/audi/1991-100_avant/">NetCarShow — 1991 Audi 100 Avant</a></li>
         <li id="source-classicar"><a href="https://www.classicargarage.de/archiv/audi-100-s-coupe-1973">ClassicarGarage — 1973 Audi 100 S Coupé</a></li>
+        <li id="source-pistonheads"><a href="https://www.pistonheads.com/news/ph-driven/audi-a4-dtm-edition--ph-used-review/41983">PistonHeads — Audi A4 DTM Edition</a></li>
+        <li id="source-wildsau"><a href="https://wildsau.ca/2012/07/wildsaus-wheelhaus-audi-s4-b8-2011/">Wildsau — 2011 Audi S4 (B8)</a></li>
       </ol>
     </section>
   </main>
