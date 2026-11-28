@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audi’s Far-Engined Era | Blogs by Bhavya Parekh</title>
+  <meta name="description" content="Why Audi placed the engine so far forward in the Audi 100, and how that layout evolved.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Audi’s Far-Engined Era">
+  <meta property="og:description" content="Why Audi placed the engine so far forward in the Audi 100, and how that layout evolved.">
+  <link rel="canonical" href="https://modular-v8.github.io/blogs/audi-100-engine-placement/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../assets/reading-time.css">
+  <script src="../assets/reading-time.js" defer></script>
+  <script src="../assets/analytics.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #F2F2F2;
+      --secondary: #8C8C8C;
+      --accent: #E10600;
+      --neutral: #0B0B0B;
+      --surface: #151515;
+      --line: #2A2A2A;
+      --display: "Oswald", "Arial Narrow", Impact, system-ui, sans-serif;
+      --body: "Inter", system-ui, sans-serif;
+      --small: 8px;
+      --medium: 16px;
+      --large: 32px;
+      --card-radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--neutral); color: var(--primary); font: 400 .95rem/1.5 var(--body); }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:hover { text-decoration-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; }
+    [hidden] { display: none !important; }
+
+    .wrap { width: min(100%, 1280px); margin-inline: auto; padding-inline: clamp(20px, 5vw, 64px); }
+    .label {
+      color: var(--secondary);
+      font: 500 .78rem/1.4 var(--display);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .masthead { border-bottom: 1px solid var(--line); padding-block: clamp(40px, 7vw, 80px) clamp(32px, 6vw, 64px); }
+    .masthead__kicker { display: flex; align-items: center; gap: var(--medium); margin-bottom: var(--large); }
+    .masthead__kicker::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .home { display: inline-flex; align-items: center; gap: var(--medium); text-decoration: none; }
+    .home::before { content: ""; width: clamp(24px, 5vw, 56px); height: 3px; background: var(--accent); }
+    .home:hover, .home:focus-visible { color: var(--primary); }
+    .masthead .reading-time__duration { color: var(--primary); }
+    h1, h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
+    h1 { margin: 0 0 var(--large); font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.02; letter-spacing: .02em; }
+    h2 { margin: 0 0 var(--medium); font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.12; }
+    p { margin: 0; }
+    .prose > p + p, .feature + .prose { margin-top: var(--medium); }
+    .intro { font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .feature { display: grid; align-items: center; gap: var(--medium); }
+    .feature + .feature { margin-top: var(--large); }
+    .section { padding-block: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--line); }
+    figure { margin: 0; min-width: 0; }
+    .frame, .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+    }
+    .frame { display: grid; place-items: center; aspect-ratio: 4 / 3; }
+    .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .placeholder { padding: 24px; text-align: center; }
+    .figure__src { margin-top: var(--small); }
+    .stat { padding: 24px; display: grid; gap: var(--small); align-content: center; }
+    .stat strong { font: 700 clamp(2.5rem, 6vw, 5rem)/1 var(--display); letter-spacing: .02em; }
+    .sources ol { padding-inline-start: 1.5rem; margin: 0; }
+    .sources li + li { margin-top: var(--small); }
+    .image-credit { margin-top: var(--medium); color: var(--secondary); }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--medium);
+      padding-block: var(--large);
+    }
+    .reveal.is-visible { animation: section-in .35s ease-out both; }
+    @keyframes section-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 850px) {
+      .feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--large); }
+      .feature--reverse { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+      .feature--reverse > :first-child { grid-area: 1 / 2; }
+      .feature--reverse > :last-child { grid-area: 1 / 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal.is-visible { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead__kicker">
+        <a class="label home" href="../">Blogs by Bhavya Parekh</a>
+      </div>
+      <h1>Audi’s Far-Engined Era</h1>
+      <div class="intro">
+        <div class="feature">
+          <p>If you look into the engine bay of an older Audi, you’ll find the engine sitting so far forward, right by your feet, that there’s probably room for another engine behind it.</p>
+          <figure>
+            <div class="frame">
+              <img id="engine-image" alt="Audi 100 engine placement" width="800" height="600" hidden>
+              <div class="placeholder label" id="engine-placeholder">Image coming soon</div>
+            </div>
+            <figcaption class="figure__src label" id="engine-credit" hidden>
+              Image Source: <a href="#image-source" aria-label="Audi 100 image credit">[credit]</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="feature feature--reverse">
+          <p>“Why such an unusual position?” I asked myself when I looked at a 1970s Audi 100 at a local classic car show. What was even more surprising was that the engine was sending its power to the front wheels!</p>
+          <aside class="stat" data-reading-time-exclude>
+              <strong>1970s</strong>
+              <span class="label">Audi 100 at the classic car show</span>
+            </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section reveal">
+      <h2>Why is it unusual?</h2>
+      <div class="prose">
+        <p>Most cars today are front-wheel drive, which means the engine sends power only to the front wheels. The engine is generally mounted transversely, parallel to the front axle. This keeps things compact and avoids unnecessary components, which helps keep costs down.</p>
+        <p>Audi has stuck with front-wheel drive for decades, unlike its competitors in the same price bracket. Until the 2000s, Audi used an unconventional engine layout. The engine was mounted longitudinally, with the gearbox mounted behind it in the same direction. This setup works well for rear-wheel-drive cars, where power goes directly to the back of the vehicle. But Audi had to send power to the front wheels, so the engine sat well ahead of the front axle, almost hanging in front of it.</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Why did they stick to this?</h2>
+      <div class="prose">
+        <p>If you dig into the history of why Audi kept this formula, you can trace it back to cars built by the German manufacturer DKW before and after World War II. This company eventually evolved into the Audi we know today. Over the decades, the engine stayed ahead of the front axle.</p>
+        <p>One advantage of this setup was that it helped reduce torque steer, which is common in front-wheel-drive cars with transverse engines. Under hard acceleration, the car pulls to one side, and the driver has to make an extra effort to keep the steering wheel straight to avoid a bad day.</p>
+        <p>One cause of torque steer is the difference in length between the driveshafts that go from the gearbox to the wheels. With a transverse engine, the gearbox sits on one side of the car, so one driveshaft has to be longer than the other. With the engine and gearbox mounted longitudinally, Audi could use driveshafts of equal length on both sides.</p>
+        <p>Another benefit of this engine position was that it gave the engineers more room for the cabin without having to worry about interfering with the engine block.</p>
+        <p>More significantly, this layout was the basis for Audi’s first quattro all-wheel-drive system. Audi put a centre differential behind the gearbox. This let it send power to the rear wheels through a propeller shaft while still driving the front wheels.</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>What finally made them switch?</h2>
+      <div class="prose">
+        <p>Older Audis like the 80 and 100 were praised for their mature, motorway-friendly behaviour compared with their competition at the time. But the setup was front-heavy, which contributed to Audi’s reputation for understeer. In other words, when the front wheels run out of grip in a corner, the car turns less sharply than you expect. Besides steering the vehicle, the front wheels carry almost the entire weight of the powertrain on their own.</p>
+        <p>One can even feel the car’s reluctance to turn when changing lanes at high speeds. Audi’s quattro system has helped reduce understeer as it has evolved over the years, though sometimes even that isn’t enough.</p>
+        <p>For most people, this was hardly a deal-breaker. But it was one of the things that made Audis feel different from equivalent BMWs and Mercedes models when compared back-to-back.</p>
+        <p>In the late 2000s, Audi finally made a major change to the engine placement in the B8 generation of the A4. The engine and gearbox now sat a little farther back relative to the front wheels. The difference can be spotted from the outside where the front wheels now sit closer to the nose because there’s no need to leave room for an entire engine in front of them.</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>My take</h2>
+      <div class="feature">
+        <p>After building its first front-wheel-drive car with a longitudinal engine in the 1930s, Audi stuck with this formula for decades. Audi even went from a four-cylinder engine to an inline five. The inline six that Mercedes and BMW typically used at the time was deemed too long.</p>
+        <aside class="stat" data-reading-time-exclude>
+              <strong>5</strong>
+              <span class="label">Cylinders in Audi’s inline five</span>
+            </aside>
+      </div>
+      <div class="prose">
+        <p>Over time, the drawbacks of this unconventional layout became harder to ignore. Audi kept the same basic layout and evolved it by gradually shifting the engine towards the centre of the car. Today, the difference between Audi’s setup and those of its rivals is less obvious.</p>
+      </div>
+    </section>
+
+    <section class="section sources reveal" id="sources" data-reading-time-exclude>
+      <h2>Sources</h2>
+      <ol>
+        <li><a href="https://www.thedrive.com/news/36535/this-1975-audi-100-has-a-rare-engine-layout-thats-uncommon-for-a-reason">The Drive — The 1975 Audi 100’s unusual engine layout</a></li>
+        <li><a href="https://www.quora.com/Why-are-Audi-engines-so-far-forward">Quora — Why are Audi engines so far forward?</a></li>
+        <li><a href="https://youtu.be/-TFK48ADz-k?si=BvZpASqfYKyvWxPU">AUDI's Package Problem - EXPLAINED | B Sport</a></li>
+        <li><a href="https://www.reddit.com/r/Audi/comments/bvj868/why_are_audis_engines_all_over_the_front_axle/">Reddit — Audi engines and the front axle</a></li>
+        <li><a href="https://www.audiworld.com/forums/a8-s8-d2-platform-discussion-8/weight-distribution-1732229/">AudiWorld — Weight distribution</a></li>
+        <li><a href="https://www.jalopnik.com/1973089/audi-understeer-explained/">Jalopnik — Audi understeer explained</a></li>
+      </ol>
+      <p class="image-credit" id="image-source" hidden>Image credit pending.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <a class="label" href="https://www.linkedin.com/in/bhavyaparekh919/">Connect with me on LinkedIn</a>
+    <span class="label">Webpage theme design from <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a></span>
+  </footer>
+
+  <script>
+    // The same filename works for PNG, JPG, or JPEG supplied after publication.
+    const engineImage = document.querySelector('#engine-image');
+    const imageExtensions = ['png', 'jpg', 'jpeg'];
+    let imageAttempt = 0;
+
+    function tryEngineImage() {
+      if (imageAttempt < imageExtensions.length) {
+        engineImage.src = 'assets/fig-00-hero.' + imageExtensions[imageAttempt++];
+      }
+    }
+
+    engineImage.addEventListener('load', () => {
+      engineImage.hidden = false;
+      document.querySelector('#engine-placeholder').hidden = true;
+      document.querySelector('#engine-credit').hidden = false;
+      document.querySelector('#image-source').hidden = false;
+    });
+    engineImage.addEventListener('error', tryEngineImage);
+    tryEngineImage();
+
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.05 });
+
+      document.querySelectorAll('.reveal').forEach((section) => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
