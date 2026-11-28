@@ -53,7 +53,6 @@
     .home { display: inline-flex; align-items: center; gap: var(--medium); text-decoration: none; }
     .home::before { content: ""; width: clamp(24px, 5vw, 56px); height: 3px; background: var(--accent); }
     .home:hover, .home:focus-visible { color: var(--primary); }
-    .masthead .reading-time__duration { color: var(--primary); }
     h1, h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
     h1 { margin: 0 0 var(--large); font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.02; letter-spacing: .02em; }
     h2 { margin: 0 0 var(--medium); font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.12; }
@@ -78,7 +77,6 @@
     .stat strong { font: 700 clamp(2.5rem, 6vw, 5rem)/1 var(--display); letter-spacing: .02em; }
     .sources ol { padding-inline-start: 1.5rem; margin: 0; }
     .sources li + li { margin-top: var(--small); }
-    .image-credit { margin-top: var(--medium); color: var(--secondary); }
     .foot {
       display: flex;
       flex-wrap: wrap;
@@ -115,11 +113,11 @@
           <p>If you look into the engine bay of an older Audi, you’ll find the engine sitting so far forward, right by your feet, that there’s probably room for another engine behind it.</p>
           <figure>
             <div class="frame">
-              <img id="engine-image" alt="Audi 100 engine placement" width="800" height="600" hidden>
+              <img id="engine-image" alt="Illustration comparing how far forward the engines sit in two Audi 100s" width="1024" height="768" hidden>
               <div class="placeholder label" id="engine-placeholder">Image coming soon</div>
             </div>
             <figcaption class="figure__src label" id="engine-credit" hidden>
-              Image Source: <a href="#image-source" aria-label="Audi 100 image credit">[credit]</a>
+              Image Source: <a href="#source-netcarshow" aria-label="Source 7, NetCarShow">[7]</a> <a href="#source-classicar" aria-label="Source 8, ClassicarGarage">[8]</a>
             </figcaption>
           </figure>
         </div>
@@ -187,8 +185,9 @@
         <li><a href="https://www.reddit.com/r/Audi/comments/bvj868/why_are_audis_engines_all_over_the_front_axle/">Reddit — Audi engines and the front axle</a></li>
         <li><a href="https://www.audiworld.com/forums/a8-s8-d2-platform-discussion-8/weight-distribution-1732229/">AudiWorld — Weight distribution</a></li>
         <li><a href="https://www.jalopnik.com/1973089/audi-understeer-explained/">Jalopnik — Audi understeer explained</a></li>
+        <li id="source-netcarshow"><a href="https://www.netcarshow.com/audi/1991-100_avant/">NetCarShow — 1991 Audi 100 Avant</a></li>
+        <li id="source-classicar"><a href="https://www.classicargarage.de/archiv/audi-100-s-coupe-1973">ClassicarGarage — 1973 Audi 100 S Coupé</a></li>
       </ol>
-      <p class="image-credit" id="image-source" hidden>Image credit pending.</p>
     </section>
   </main>
 
@@ -213,7 +212,6 @@
       engineImage.hidden = false;
       document.querySelector('#engine-placeholder').hidden = true;
       document.querySelector('#engine-credit').hidden = false;
-      document.querySelector('#image-source').hidden = false;
     });
     engineImage.addEventListener('error', tryEngineImage);
     tryEngineImage();
