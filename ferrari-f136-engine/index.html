@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Replace the title, description and article content when creating a blog. -->
+  <title>Ferrari's F136 Engine | Blogs by Bhavya Parekh</title>
+  <meta name="description" content="How Ferrari’s naturally aspirated 458 V8 won eight engine awards in five years.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ferrari's F136 Engine">
+  <meta property="og:description" content="How Ferrari’s naturally aspirated 458 V8 won eight engine awards in five years.">
+  <!-- Add a canonical link and social image for the finished article. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../assets/reading-time.css">
+  <script src="../assets/reading-time.js" defer></script>
+  <script src="../assets/analytics.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #F2F2F2;
+      --secondary: #8C8C8C;
+      --accent: #E10600;
+      --neutral: #0B0B0B;
+      --surface: #151515;
+      --line: #2A2A2A;
+      --display: "Oswald", "Arial Narrow", Impact, system-ui, sans-serif;
+      --body: "Inter", system-ui, sans-serif;
+      --small: 8px;
+      --medium: 16px;
+      --large: 32px;
+      --card-radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--neutral); color: var(--primary); font: 400 .95rem/1.5 var(--body); }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:hover { text-decoration-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; }
+    [hidden] { display: none !important; }
+
+    .wrap { width: min(100%, 1280px); margin-inline: auto; padding-inline: clamp(20px, 5vw, 64px); }
+    .label {
+      color: var(--secondary);
+      font: 500 .78rem/1.4 var(--display);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .masthead { border-bottom: 1px solid var(--line); padding-block: clamp(40px, 7vw, 80px) clamp(32px, 6vw, 64px); }
+    .masthead__kicker { display: flex; align-items: center; gap: var(--medium); margin-bottom: var(--large); }
+    .masthead__kicker::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .home { display: inline-flex; align-items: center; gap: var(--medium); text-decoration: none; }
+    .home::before { content: ""; width: clamp(24px, 5vw, 56px); height: 3px; background: var(--accent); }
+    .home:hover, .home:focus-visible { color: var(--primary); text-decoration: underline var(--accent); }
+    .masthead .reading-time { margin: 0 0 var(--medium); }
+    .reading-time__duration { color: var(--accent); }
+    h1, h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: .02em; }
+    h2 { margin: 0 0 var(--medium); font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.12; }
+    p { margin: 0; }
+    .publish-date { margin: var(--medium) 0 var(--large); }
+    .prose { font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .prose > p + p { margin-top: var(--medium); }
+    .prose > h3 { margin: var(--large) 0 var(--small); font: 600 1.25em/1.2 var(--display); }
+    .prose > h3:first-child { margin-top: 0; }
+    .intro { line-height: 1.55; }
+    .feature { display: grid; align-items: center; gap: var(--medium); }
+    .section { padding-block: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--line); }
+    figure { margin: 0; min-width: 0; }
+    .frame {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+    }
+    .frame { display: grid; place-items: center; aspect-ratio: 4 / 3; }
+    .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .placeholder { padding: 24px; text-align: center; }
+    .figure__src { margin-top: var(--small); }
+    .sources ol {
+      display: grid;
+      gap: var(--medium);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: source;
+    }
+    .sources li {
+      position: relative;
+      counter-increment: source;
+      padding: var(--medium) 0 var(--medium) 42px;
+      border-top: 1px solid var(--line);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+    .sources li::before {
+      content: counter(source, decimal-leading-zero);
+      position: absolute;
+      top: var(--medium);
+      left: 0;
+      font: .78rem/1.6 var(--display);
+      letter-spacing: .12em;
+      color: var(--accent);
+    }
+    .sources a { color: var(--primary); font-weight: 600; text-decoration-color: rgba(225, 6, 0, .35); }
+    .sources a:hover, .sources a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+    .section.sources { border-bottom: 0; }
+    footer { border-top: 1px solid var(--line); }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--medium);
+      padding-block: var(--large);
+    }
+    .foot a, .figure__src a { color: var(--accent); }
+    .reveal.is-visible { animation: section-in .35s ease-out both; }
+    @keyframes section-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 850px) {
+      .feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--large); }
+    }
+    @media (min-width: 900px) {
+      .sources ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--large); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal.is-visible { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead__kicker"><a class="label home" href="../">Blogs by Bhavya Parekh</a></div>
+      <!-- The shared script calculates the estimate from the finished article. -->
+      <p class="reading-time label" data-reading-time-estimate title="Estimated reading time at 200 words per minute"><span class="reading-time__duration">1 min</span> read</p>
+      <h1>Ferrari's F136 Engine</h1>
+      <p class="publish-date label" data-reading-time-exclude><time datetime="2026-12-17"><span class="reading-time__duration">December 17th</span>, 2026</time></p>
+
+      <div class="intro">
+        <div class="feature">
+          <div class="prose">
+            <p>I remember reading in Autocar magazine in 2015 that Ferrari had bagged two engine awards multiple times. I also remember that the engine was the one used in the Ferrari 458 sports car.</p>
+            <p>More than a decade later, I think the 458 has aged like a fine wine, and its engine has aged even better. Simply listening to it still gives me goosebumps. And so I was even more interested to find out what made this engine special enough to win eight awards in five years. And how did the jury judge it?</p>
+          </div>
+          <figure>
+            <div class="frame"><img src="assets/fig-00-hero.png" alt="Ferrari 458 Italia viewed from above, with its V8 highlighted and the words 8 awards" width="1024" height="768"></div>
+            <figcaption class="figure__src label">Ferrari 458 Italia. Image source: <a href="#source-supercars" aria-label="Source 16, Supercars.net">[16]</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Copy a section to add more text and images. -->
+    <section class="section reveal">
+      <h2>The F136</h2>
+      <div class="feature">
+        <div class="prose">
+          <p>The 458 used a 4.5-litre version of the naturally aspirated F136 V8, an engine family shared by Ferrari and Maserati.</p>
+          <p>Ferrari drew on its racing experience in developing it, and it could rev all the way to 9,000 RPM. That was a striking figure for a road car. Ferrari also paid attention to the details that helped it get there. For example, it borrowed techniques from their racing experience to reduce friction inside the engine so that it could rev to such a high number.</p>
+        </div>
+        <figure>
+          <div class="frame"><img src="assets/fig-01-9000-limit.png" alt="Ferrari 458 Speciale Aperta rev counter showing the 9,000 RPM redline" width="1024" height="768" loading="lazy" decoding="async"></div>
+          <figcaption class="figure__src label">Fig. 1. The Ferrari 458 Speciale Aperta rev counter. Image source: <a href="#source-bernards" aria-label="Source 17, Bernards Exclusives">[17]</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>The judging</h2>
+      <div class="prose">
+        <p>The International Engine of the Year Awards were judged by an international jury. Each juror had a pool of points to allocate in each category, based on their driving impressions and technical knowledge. They considered how the engines delivered their power, how smooth they felt, and how efficient they were.</p>
+        <p>Ferrari’s 4.5-litre V8 won Best Performance Engine and the Above 4-litre category in 2011, 2012, 2014 and 2015. In 2013, both awards went to its big brother, the 6.3-litre V12 in Ferrari’s F12berlinetta. In 2015, the 488 GTB replaced the 458 Italia and brought with it a smaller capacity twin-turbocharged V8.</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Winning Tickets</h2>
+      <div class="feature">
+        <div class="prose">
+        <h3>Driveability</h3>
+        <p>Today, almost every normal car and supercar uses some sort of forced induction to produce more power from a smaller engine. One of the most common methods to do that is via a turbocharger. It uses energy from the exhaust to squeeze more air into the cylinders. With more air, the engine can burn more fuel and make more power for its size. A turbo can also help an engine pull strongly at lower revs. Ferrari achieved something similar but with the naturally aspirated V8 in the 458 Italia. It already made about 80% of its peak torque at 3,250 RPM, so you could get a good shove without having to rev it to the moon. This tuning was definitely an impressive feat, especially a decade ago.</p>
+        </div>
+        <figure>
+          <div class="frame"><img src="assets/fig-02-f136-engine.png" alt="Ferrari 458 Italia V8 engine displayed on a stand" width="1024" height="768" loading="lazy" decoding="async"></div>
+          <figcaption class="figure__src label">Fig. 2. Ferrari 458 Italia V8 engine. Image source: <a href="#source-rm" aria-label="Source 18, RM Sotheby's">[18]</a></figcaption>
+        </figure>
+      </div>
+      <div class="prose">
+        <h3>Responsiveness</h3>
+        <p>Responsiveness to the throttle pedal is always an inherent advantage for any naturally aspirated engine, because there are no additional components like turbochargers that have to manipulate the air before reaching the engine cylinders. However, thanks to Ferrari&#x27;s design, the entire duration from the driver pressing the gas pedal to the revs rising was made even shorter. The 458’s naturally aspirated V8 reacted so quickly that it could be compared with the feeling of an immediate response from an electric car.</p>
+        <h3>Performance</h3>
+        <p>One of the ways to quantify and compare the performance of an engine on a common basis is to calculate its specific power, or how much power it makes per litre of displacement. For reference, Volkswagen Golf engines at that time could achieve around 100–115 hp/litre with the help of turbochargers. The Ferrari 458 Speciale achieved 135 hp/litre without any turbochargers. This impressive figure was one of the decisive factors. Another impressive figure was the 9,000 RPM limit already mentioned before.</p>
+        <h3>Efficiency</h3>
+        <p>Fuel efficiency and emissions may matter little to a Ferrari owner, but the jury considered both. Ferrari’s optional HELE package (High Emotion Low Emissions) also helped cut fuel use and CO₂ emissions with the help of changes to the fuel pump, cooling fans and air conditioning to save fuel while the engine was running and by switching off the engine at stops.</p>
+        <h3>Sound</h3>
+        <p>Although not a measurable and decisive factor, the simply brilliant soundtrack of Ferrari&#x27;s V8 impressed the judges repeatedly throughout the years (and it still does). The fundamentals of the engine, namely its natural aspiration and high-revving nature, help put out an unadulterated sound from the exhaust and the intake. The fact that other manufacturers were already &quot;downsizing&quot; their engines and using turbochargers also helped Ferrari&#x27;s case because forced induction generally muffles the pure sound of an engine.</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2>Final thoughts</h2>
+      <div class="prose">
+        <p>Of late, Ferrari 458s have become only sweeter in my eyes. They look absolutely timeless and, more importantly, have a fantastic engine that I have praised so well in this blog. And I think I am not the only one, because the resale prices of these cars have also increased dramatically in recent years. They have now become an investment opportunity and are considered modern classics.</p>
+        <p>I do not want to end with a generic statement that &quot;This type of engine will never be made in the future&quot;, because I think it will be made. What will be different, however, is the availability of it. Big naturally aspirated engines, although used in supercars, were still sold in relatively large numbers. However, to have a similar experience today, the manufacturers would surely want a much higher premium and produce less of them because the rules and emissions regulations do not make it easy for such an engine to exist.</p>
+      </div>
+    </section>
+
+    <section class="section sources reveal" id="sources" data-reading-time-exclude>
+      <h2>Sources</h2>
+      <!-- Replace these examples with real sources and links; add IDs for image-credit links if needed. -->
+      <ol role="list">
+        <li><a href="https://www.hotcars.com/v8-engine-defined-high-rpm-performance/">HotCars - High-revving V8 engines</a></li>
+        <li><a href="https://www.whichcar.com.au/features/great-v8s-ferrari-f136">WhichCar - Great V8s: Ferrari F136</a></li>
+        <li><a href="https://www.topspeed.com/cars/car-news/ferrari-gets-international-engine-of-the-year-award/">TopSpeed - Ferrari’s International Engine of the Year awards</a></li>
+        <li><a href="https://www.autoevolution.com/news/ferrari-458-italia-s-v8-takes-home-best-performance-engine-award-35422.html">autoevolution - Ferrari 458 Italia wins Best Performance Engine</a></li>
+        <li><a href="https://www.automotiverhythms.com/ferrari-takes-best-performance-engine-and-above-4-liter-engine-accolades-for-the-fourth-year-running/">Automotive Rhythms - Ferrari’s performance and above-4-litre awards</a></li>
+        <li><a href="https://news.dupontregistry.com/blogs/ferrari-news/modern-naturally-aspirated-v8-ferraris-the-next-market-soar">duPont REGISTRY - The market for modern naturally aspirated V8 Ferraris</a></li>
+        <li><a href="https://www.brakeandfrontend.com/ford-wins-international-engine-of-the-year-awards-2012-in-dominant-style/">Brake &amp; Front End - 2012 International Engine of the Year results</a></li>
+        <li><a href="https://www.media.stellantis.com/em-en/fiat/press/triumph-by-fiat-and-ferrari-at-the-international-engine-of-the-year-awards">Stellantis Media - Fiat and Ferrari at the 2011 awards</a></li>
+        <li><a href="https://www.ukimediaevents.com/engineoftheyear/archive.php">UKi Media &amp; Events - International Engine of the Year winners archive</a></li>
+        <li><a href="https://xr793.com/wp-content/uploads/2021/01/2014-Ferrari-458-Italia.pdf#page=12">Ferrari - 458 Italia brochure</a></li>
+        <li><a href="https://www.prnewswire.com/news-releases/the-ferrari-458-speciale-to-debut-at-frankfurt-220355251.html">Ferrari via PR Newswire - 458 Speciale debut announcement</a></li>
+        <li><a href="https://www.volkswagen-newsroom.com/en/engine-versions-golf-7-gti-profile-20034">Volkswagen Newsroom - Golf VII GTI engine specifications</a></li>
+        <li><a href="https://autocatalogarchive.com/wp-content/uploads/2016/05/Ferrari-458-Spider-2011.pdf#page=18">Ferrari - 458 Spider brochure and HELE system</a></li>
+        <li><a href="https://cdn.ferrari.com/cms/network/media/pdf/2015-Annual-Report.pdf#page=35">Ferrari - 2015 annual report</a></li>
+        <li><a href="https://www.garrettmotion.com/knowledge-center-category/oem/what-is-a-turbo-and-how-does-it-work/">Garrett Motion - How a turbocharger works</a></li>
+        <li id="source-supercars"><a href="https://www.supercars.net/blog/2010-ferrari-458-italia/">Supercars.net - Ferrari 458 Italia</a></li>
+        <li id="source-bernards"><a href="https://bernardsexclusives.nl/collection/49349609-ferrari-458-speciale-aperta---nero-daytona---1-of-499/">Bernards Exclusives - Ferrari 458 Speciale Aperta</a></li>
+        <li id="source-rm"><a href="https://rmsothebys.com/auctions/mc18/lots/n0001-ferrari-458-italia-engine-with-stand/">RM Sotheby's - Ferrari 458 Italia engine with stand</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="label" href="https://www.linkedin.com/in/bhavyaparekh919/">Connect with me on LinkedIn</a>
+      <span class="label">Webpage theme design from <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a></span>
+    </div>
+  </footer>
+  <script>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.05 });
+
+      document.querySelectorAll('.reveal').forEach((section) => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
