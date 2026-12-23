@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Replace the title, description and article content when creating a blog. -->
+  <title>BMW i3&#x27;s unusual tires | Blogs by Bhavya Parekh</title>
+  <meta name="description" content="In 2013, BMW launched the i3, its first mass-produced electric car. It was designed with city use in mind, with modest dimensions, efficient use of space and an optional petrol-powered range extender ">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BMW i3&#x27;s unusual tires">
+  <meta property="og:description" content="In 2013, BMW launched the i3, its first mass-produced electric car. It was designed with city use in mind, with modest dimensions, efficient use of space and an optional petrol-powered range extender ">
+  <!-- Add a canonical link and social image for the finished article. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../assets/reading-time.css">
+  <script src="../assets/reading-time.js" defer></script>
+  <script src="../assets/analytics.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #F2F2F2;
+      --secondary: #8C8C8C;
+      --accent: #E10600;
+      --neutral: #0B0B0B;
+      --surface: #151515;
+      --line: #2A2A2A;
+      --display: "Oswald", "Arial Narrow", Impact, system-ui, sans-serif;
+      --body: "Inter", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--neutral); color: var(--primary); font: 400 .95rem/1.5 var(--body); }
+    a { color: inherit; text-underline-offset: .2em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+    .wrap { width: min(100%, 1280px); margin-inline: auto; padding-inline: clamp(20px, 5vw, 64px); }
+    .label { color: var(--secondary); font: 500 .78rem/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; }
+    .masthead { border-bottom: 1px solid var(--line); padding-block: clamp(40px, 7vw, 80px) clamp(32px, 6vw, 64px); }
+    .masthead__kicker { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+    .masthead__kicker::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .home { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+    .home::before { content: ""; width: clamp(24px, 5vw, 56px); height: 3px; background: var(--accent); }
+    .home:hover, .home:focus-visible { color: var(--primary); text-decoration: underline var(--accent); }
+    .masthead .reading-time { margin: 0 0 16px; }
+    .reading-time__duration { color: var(--accent); }
+    h1, h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: .02em; }
+    h2 { margin: 0 0 16px; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.12; }
+    p { margin: 0; }
+    .publish-date { margin: 16px 0 32px; }
+    .prose { font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.55; min-width: 0; }
+    .prose > p + p { margin-top: 16px; }
+    .feature { display: grid; align-items: center; gap: 16px; }
+    .section { padding-block: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--line); }
+    figure { margin: 0; min-width: 0; }
+    .frame { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .placeholder { padding: 24px; text-align: center; }
+    .figure__src { margin-top: 8px; }
+    .figure__src a, footer a { color: var(--accent); }
+    footer a.linkedin { color: var(--accent); text-decoration: underline; }
+    .sources { border-bottom: 0; }
+    .sources ol { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: source; }
+    .sources li { position: relative; counter-increment: source; padding: 16px 0 16px 42px; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.6; }
+    .sources li::before { content: counter(source, decimal-leading-zero); position: absolute; top: 16px; left: 0; font: .78rem/1.6 var(--display); letter-spacing: .12em; color: var(--accent); }
+    .sources a { color: var(--primary); font-weight: 600; text-decoration-color: rgba(225, 6, 0, .35); }
+    .sources a:hover { color: var(--accent); }
+    footer { border-top: 1px solid var(--line); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 32px; }
+    @media (min-width: 850px) { .feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; } }
+    @media (min-width: 900px) { .sources ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+    .lab { display:grid; grid-template-columns: 1.12fr 1fr; gap:4%; align-items:start }
+    .lab figure { position:sticky; top:0; min-height:100svh; display:grid; align-content:center; background:var(--neutral); z-index:1 }
+    .lab-panel { padding:14px; border:1px solid var(--line); background:var(--surface); border-radius:4px }
+    .lab svg { width:100%; display:block; max-height:calc(100svh - 240px); font:500 21px var(--display); letter-spacing:1px }
+    .lab nav,.lab-controls,.lab label { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+    .lab nav { border-top:1px solid var(--line); padding-top:12px }
+    .lab button,.lab label { font:500 .8rem var(--display); text-transform:uppercase; letter-spacing:.07em }
+    .lab button { background:transparent; color:#bbb; border:1px solid #494949; cursor:pointer; padding:7px 10px; border-radius:4px }
+    .lab button:hover,.lab button[aria-pressed=true] { border-color:white; color:white }
+    .lab nav button:first-child { background:var(--accent); color:white; border-color:transparent; margin-right:auto; min-width:62px }
+    .lab-controls { margin-top:10px }
+    .lab label { flex:1; flex-wrap:nowrap }
+    .lab input { min-width:45px; width:100%; flex:1; accent-color:var(--accent) }
+    .lab figcaption { font-size:.86rem; color:#bbb; margin-top:10px; min-height:3.2em }
+    .stage { min-height:87svh; display:grid; align-content:center; gap:16px; padding:28px 0; opacity:.55; transition:opacity .3s }
+    .stage.current { opacity:1 }
+    .stage .label { color:#ccc; border-left:3px solid var(--accent); padding-left:10px }
+    .lab.single figure,.single .stage { min-height:0 }
+    @media(max-width:900px){
+      .lab { grid-template-columns:1fr; gap:0 }
+      .lab figure { min-height:0; padding-block:6px }
+      .lab-panel { padding:8px }
+      .lab svg { max-height:35svh }
+      .lab button,.lab label { font-size:.72rem }
+      .lab button { padding:6px }
+      .lab figcaption { font-size:.76rem; min-height:0; margin-top:6px }
+      .stage { min-height:55svh }
+    }
+    @media(max-height:550px){ .lab figure { position:static } .lab svg { max-height:none } .stage { min-height:0; opacity:1 } }
+
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead__kicker"><a class="label home" href="../">Blogs by Bhavya Parekh</a></div>
+      <!-- The shared script calculates the estimate from the finished article. -->
+      <p class="reading-time label" data-reading-time-estimate title="Estimated reading time at 200 words per minute"><span class="reading-time__duration">1 min</span> read</p>
+      <h1>BMW i3&#x27;s unusual tires</h1>
+      <!-- Replace both the displayed date and the datetime value. -->
+      <p class="publish-date label" data-reading-time-exclude><time datetime="2026-12-22"><span class="reading-time__duration">December 22nd</span>, 2026</time></p>
+      <div class="feature">
+        <div class="prose">
+          <p>In 2013, BMW launched the i3, its first mass-produced electric car. It was designed with city use in mind, with modest dimensions, efficient use of space and an optional petrol-powered range extender to overcome range anxiety.</p>
+          <p>As impressive as the technology behind this car was for the time, I want to focus on something different: its tires.</p>
+        </div>
+        <figure>
+          <a class="frame" href="https://www.bimmertoday.de/2013/07/29/bmw-i3-fotos-technische-daten-elektro-auto-offiziell-serie-iaa-2013/" target="_blank" rel="noopener" aria-label="View the source of the BMW i3 image on Bimmertoday">
+            <img src="assets/fig-00-hero.png" alt="Orange BMW i3 with a close-up highlighting its tall, narrow tire" width="1280" height="960">
+          </a>
+        <figcaption class="figure__src label" data-reading-time-exclude>Image source: <a href="#source-bimmertoday" aria-label="Source 1, Bimmertoday">[1]</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <h2>What was unusual about them?</h2>
+      <div class="prose">
+        <p>Just look at a BMW i3 from the side next to a similar-sized car and you will notice its relatively large wheels. It was available with 19- or 20-inch wheels, sizes that were common on much larger vehicles like the X5 and X6 SUVs of the time.</p>
+        <p>However, the actual difference becomes clearer when you look at the car from the front. i3s had tires just 155 mm to 195 mm wide. These widths were comparable with what small city cars are equipped with, but on wheels that have such a large diameter, they make the i3 tires look a bit strange in regular traffic. They are quite tall, but also quite narrow.</p>
+        <p>So why did BMW choose such a tall, narrow design in the first place?</p>
+        <figure style="max-width: 720px; margin: 24px auto 0;"><div class="frame"><img src="assets/fig-01.png" alt="Side and front views comparing the wheels and tires of a BMW i3 and a Volkswagen Golf" width="1024" height="768" loading="lazy"></div><figcaption class="figure__src label" data-reading-time-exclude>Image sources: <a href="#source-motorauthority" aria-label="Source 13, Motor Authority">[13]</a> · <a href="#source-autoexpress" aria-label="Auto Express source">Auto Express</a></figcaption></figure>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Why tall and narrow?</h2>
+      <div class="prose">
+        <p>BMW worked with tire supplier Bridgestone on a design intended to improve efficiency. The aim was to help the car travel farther on the energy stored in its battery, while still providing the grip needed for everyday driving.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Less resistance</h2>
+      <div class="prose">
+        <p>As a car moves, it has to overcome several forces, including air resistance and rolling resistance.</p>
+        <p>A narrower tire presents a smaller frontal area to the oncoming air. That can help reduce drag, thus contributing to an increase in overall efficiency.</p>
+        <p>Rolling resistance, or in other words, the energy lost as a tire rolls along the road, is a little less obvious. It flattens where it meets the road and then returns to shape. This repeated deformation and flexing of the tire generates internal friction and that leads to a loss of energy.</p>
+        <p>Bridgestone's approach combined a larger overall tire diameter with relatively high inflation pressure to reduce that deformation, along with optimizing the tire's construction and special rubber materials.</p>
+        <p>They also recommended significantly higher tire pressures at the rear. Instead of the regular 32–33 psi, which is recommended for almost all cars found on the road, the rear tires were set at a recommended 41 psi. This was to support the higher weight sitting on its rear axle and, at the same time, maintain an optimized contact patch and avoid excessive flexing of the sidewall.</p>
+        <p>The aforementioned special rubber compounds not only helped reduce rolling resistance but also made the tires quieter than usual. This is important in electric vehicles so as not to subject the driver to a drone during constant-speed driving.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2>What about rain and snow?</h2>
+      <div class="prose">
+        <p>A narrow tire acts more like a sharpened knife compared to wider ones when driving through water and snow, channeling them outwards more effectively than a wider tire supporting the same weight. These skinny tires thus manage to be as stable as regular-sized tires under such conditions. A few owners have experienced this for themselves and have commended the behaviour in heavy rain and standing water.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Room to turn</h2>
+      <div class="prose">
+        <p>A narrow tire can also make it easier for designers to provide clearance around the front wheels as they turn, without them clashing with any chassis components. That helped the i3 have a tight turning circle, i.e., it required less space to turn around 180°. For a car intended for city use, this is a useful benefit.</p>
+        <p>Moreover, narrower wheels gave the designers more flexibility when arranging components around them, since they do not stick inwards as much.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Disadvantage of being tall and narrow</h2>
+      <div class="prose">
+        <p>It is tempting to assume that a narrow tire always has less grip because it has less rubber touching the road, but this is only partly true. Regular tires have more of a squared-out contact patch, but the i3 has a longer, rectangular one due to its larger diameter and narrow width. This means that its overall area is quite similar to that of other cars.</p>
+        <p>But a similar contact area does not mean identical grip everywhere. The squared patch is capable of handling good longitudinal as well as lateral/sideways grip. The i3's longer contact patch, even though sufficient for straight-line grip, does run out of options earlier when going round a corner at high speeds. This happens because a narrow tire is more prone to folding its sidewalls than a wider one.</p>
+        <p>Then, the advantage of "cutting" through standing water and snow can sometimes become a disadvantage on loose surfaces like gravel and mud. Because it tends to cut through the surface, it is more susceptible to digging in rather than driving over it, especially if too much power is sent to the wheels. Several owners have experienced this in less-than-ideal grip situations when they apply too much throttle and the wheel slips, triggering the traction control light. The relatively higher rear tire pressure, coupled with the instant electric torque driving only those wheels, doesn't help either.</p>
+        <p>And lastly, there is the factor of availability. Since this is quite an unusual tire size, which almost no other car uses, finding a replacement set on the market is also difficult. This is not helped by the fact that BMW i3 owners tend to report shorter intervals between tire changes due to relatively higher wear rates.</p>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Is the idea still relevant?</h2>
+      <div class="prose">
+        <p>The i3 was in production for almost a decade, from 2013 up until 2022. BMW did put a lot of R&amp;D and time into thinking about every component of this car, and the tires were no exception. They had thought of everything, and it actually worked. Most owners are still satisfied with the overall experience of their vehicles, and the i3 has since developed a kind of fan following.</p>
+        <p>Today, both electric powertrains and tire technology have progressed considerably since the i3 was launched. Many modern EVs now use more conventional-looking tires because the compounds have become so capable that they can provide less noise and less rolling resistance whilst still maintaining the same form factor that we are used to.</p>
+      </div>
+    </section>
+
+    <section class="section sources" data-reading-time-exclude>
+      <h2>Sources</h2>
+      <!-- Replace these examples with real sources and links; add IDs for image-credit links if needed. -->
+      <ol>
+        <li id="source-bimmertoday"><a href="https://www.bimmertoday.de/2013/07/29/bmw-i3-fotos-technische-daten-elektro-auto-offiziell-serie-iaa-2013/" target="_blank" rel="noopener">Bimmertoday - BMW i3</a></li>
+        <li><a href="https://www.press.bmwgroup.com/south-africa/article/attachment/T0261812EN/363039#page=3">BMW i3 · Style 427 wheels and tire sizes</a></li>
+        <li><a href="https://www.volkswagen.co.uk/idhub/content/dam/onehub_pkw/importers/gb/downloads/brochures/used-cars/golf-sv-2014-2017/vw_golf_sv_dec_2016.pdf#page=15">Volkswagen Golf SV · 205/55 R16 comparison size</a></li>
+        <li><a href="https://www.greencarreports.com/news/1083080_bmw-i3s-tall-skinny-tires-to-boost-efficiency-and-cut-noise" target="_blank" rel="noopener">BMW i3's Tall, Skinny Tires to Boost Efficiency and Cut Noise</a></li>
+        <li><a href="https://www.wheel-size.com/" target="_blank" rel="noopener">Wheel-Size.com</a></li>
+        <li><a href="https://www.goingelectric.de/forum/viewtopic.php?t=22538&amp;start=40&amp;lang=en" target="_blank" rel="noopener">GoingElectric forum discussion</a></li>
+        <li><a href="https://www.tirerack.com/upgrade-garage/what-is-a-tire-contact-patch" target="_blank" rel="noopener">What Is a Tire Contact Patch?</a></li>
+        <li><a href="https://www.mybmwi3.com/threads/whats-up-with-the-tall-wheels-but-skinny-tires.487/" target="_blank" rel="noopener">What's Up With the Tall Wheels but Skinny Tires?</a></li>
+        <li><a href="https://www.mybmwi3.com/threads/skinny-tyres-good-grip.1645/" target="_blank" rel="noopener">Skinny Tyres, Good Grip?</a></li>
+        <li><a href="https://www.tyre-pressures.com/" target="_blank" rel="noopener">Tyre Pressures</a></li>
+        <li><a href="https://www.pellonautocentre.com/narrow-tyres-bmw-i3/" target="_blank" rel="noopener">Narrow Tyres BMW i3</a></li>
+        <li><a href="https://www.quora.com/How-does-the-BMW-i3-handle-on-such-narrow-tires?top_ans=297615961" target="_blank" rel="noopener">How Does the BMW i3 Handle on Such Narrow Tires?</a></li>
+        <li id="source-motorauthority"><a href="https://www.motorauthority.com/news/1096442_lex-kerssemakers-named-volvos-u-s-chief" target="_blank" rel="noopener">Motorauthority.com</a></li>
+        <li id="source-autoexpress"><a href="https://www.autoexpress.co.uk/volkswagen/e-golf/88906/volkswagen-e-golf-vs-bmw-i3" target="_blank" rel="noopener">Auto Express · Volkswagen e-Golf vs BMW i3</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="label linkedin" href="https://www.linkedin.com/in/bhavyaparekh919/">Connect with me on LinkedIn</a>
+      <span class="label">Webpage theme design from <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a></span>
+    </div>
+  </footer>
+<script>
+(() => {
+  const white='#f2f2f2', grey='#aaa', red='#e10600', dark='#262626', black='#101010';
+  const tires = [
+    {name:'Conventional',size:'205/55 R16',width:205,diameter:406.4+225.5,rim:406.4,color:grey},
+    {name:'BMW i3',size:'155/70 R19',width:155,diameter:482.6+217,rim:482.6,color:white}
+  ];
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const group=(transform,s)=>`<g transform="${transform}">${s}</g>`;
+  const at=(x,y,s)=>group('translate('+x+' '+y+')',s);
+  const rotate=(a,s)=>group('rotate('+a+')',s);
+  const path=(d,c=grey,w=2,f='none',extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${f}" ${extra}/>`;
+  const rect=(x,y,w,h,f,c='none',r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+  const dot=(x,y,r,f,c='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+  const label=(y,s,c=white)=>`<text fill="${c}" y="${y}" text-anchor="middle">${s.toUpperCase()}</text>`;
+  const dash='stroke-dasharray="6 6"';
+  const arrow=(x,y,len,angle=0)=>at(x,y,rotate(angle,path('M0 0H'+len+'m-9 -6l9 6 -9 6',red,4)));
+  function tread(w,h,c,shift=0){
+    return rect(-w/2,-h/2,w,h,dark,c,10)+
+      [-.26,0,.26].map(k=>rect(w*k-2,-h/2+2,4,h-4,black)).join('')+
+      repeat(Math.floor((h-12)/16),i=>at(0,-h/2+5+i*16+shift%16,path('M-'+(w/2-2)+' 0L0 6L'+(w/2-2)+' 0','#555',1.5)));
+  }
+  function wheel(tire,r,a,flex){
+    const rim=r*tire.rim/tire.diameter, y=r-flex, x=Math.sqrt(r*r-y*y);
+    const star=tire===tires[1];
+    const spokes=repeat(star?5:8,i=>rotate(i*(star?72:45),
+      path(star?'M-10 -9L-17 -46L-8 -49L3 -25L10 -48L16 -46L8 -8Z':'M-6 -7L-4 -49H4L6 -7Z','#aaa',1,star?'#ddd':'#888')+dot(0,-10,2,black)));
+    return path(`M${-x} ${y}A${r} ${r} 0 1 1 ${x} ${y}Z`,tire.color,2,dark)+
+      dot(0,0,rim+4,black,'#555')+dot(0,0,rim,black,tire.color)+
+      rotate(a,group('scale('+rim/50+')',spokes+dot(0,0,8,dark,white)+dot(0,0,4,grey))+
+        dot(0,-(r+rim)/2,4,white))+
+      path(`M${-x} ${y}H${x}`,red,5);
+  }
+  function air(d,t,v){
+    const w=d.width*.32,h=d.diameter*.32;
+    return at(0,285-h/2,tread(w,h,d.color)+rect(-w/2,-h/2,w,h,'#e106002a',red,10))+
+      path(`M${-w/2} 294v12m0 -6h${w}m0 -6v12`,white)+label(331,d.width+' mm')+
+      rect(-w/2,360,w,24,dark,d.color,8)+
+      repeat(6,i=>group('translate(0 372) scale(1 '+(i%2?1:-1)+')',
+        path(`M-135 ${3+4*(i>>1)} Q${-w/2-30} ${3+4*(i>>1)} ${-w/2} ${16+5*(i>>1)} T135 ${12+5*(i>>1)}`,grey,2,'none',`stroke-dasharray="12 7" stroke-dashoffset="${-t*90}"`)))+
+      arrow(-137,372,35);
+  }
+  // Equal illustrative load. Keep footprint area constant across widths at equal pressure.
+  function patchLength(d){
+    return 205*205/d.width;
+  }
+  function loadedWheel(d,r,angle){
+    const half=patchLength(d)*r/(2*d.diameter);
+    const flex=r-Math.sqrt(r*r-half*half);
+    return at(0,flex-r,wheel(d,r,angle,flex));
+  }
+  function rolling(d,t){
+    const r=d.diameter*.15, half=patchLength(d)*.24;
+    // The enlarged profile illustrates local tread bending, independent of hub height.
+    const rise=d===tires[0]?48:19, run=62, edge=half+run;
+    const profile=`M${-edge} ${374-rise}q31 ${rise} ${run} ${rise}H${half}q31 0 ${run} ${-rise}`;
+    const tangent=Math.atan2(rise,run/2)*180/Math.PI;
+    return at(0,269,loadedWheel(d,r,t*7000/r))+
+      path('M-140 273H140',grey)+repeat(10,i=>rect(127-i*27-(t*122%27),278,12,2,grey))+
+      label(305,'Contact · enlarged',grey)+
+      path('M-140 378H140')+path(profile,d.color,4)+
+      path(`M${-half} 374H${half}`,red,5)+
+      at(edge,374-rise,path('M-62 0H12',grey,1,'none',dash)+
+        rotate(-tangent,path('M-52 0H10',white,1.5,'none',dash))+
+        path(`M-26 0a26 26 0 0 0 ${26*(1-Math.cos(tangent*Math.PI/180))} ${26*Math.sin(tangent*Math.PI/180)}`,red,3))+
+      repeat(5,i=>{
+        const x=edge-2*edge*((t*.44+i/5)%1);
+        return dot(x,374-rise*Math.pow(Math.max(0,Math.abs(x)-half)/run,2),4,white);
+      })+label(403,d===tires[0]?'Sharper bend':'Gentler bend');
+  }
+  function surface(d,t){
+    const half=d.width*.46;
+    // Viewed from above. Mirror the flow about the centre of the tread.
+    const stream=repeat(5,i=>{
+      const start=5+i*13, side=half+7+i*9, front=246+9*i;
+      const route=`M${start} 332V${front+32} Q${start} ${front} ${start+25} ${front}
+        H${side-24} Q${side} ${front} ${side} ${front-28} V75`;
+      return path(route,'#404040',2)+path(route,grey,3,'none',
+        `stroke-linecap="round" stroke-dasharray="4 21" stroke-dashoffset="${-t*90}"`);
+    });
+    const distance=t*68%125;
+    const side=stream+path(`M${half} 222V250`,white,1.5,'none',dash)+
+      arrow(0,246,half)+dot(Math.min(distance,half)+Math.min(7,Math.max(0,distance-half)),246-Math.max(0,distance-half-7),4,white);
+    return at(0,150,tread(half*2,154,d.color))+
+      path('M0 74V246',white,1.5,'none',dash)+
+      side+group('scale(-1 1)',side)+dot(0,246,4,white)+
+      label(365,'Centre to edge',grey)+label(395,d.width/2+' mm');
+  }
+  function steering(d,t,v){
+    // Project the two half-dimensions onto the lateral axis about a central pivot.
+    const w=d.width*.38,h=d.diameter*.38;
+    const reach=a=>(w*Math.cos(a*Math.PI/180)+h*Math.sin(a*Math.PI/180))/2;
+    let limit=0;
+    while(limit<45 && reach(limit+1)<99) limit++;
+    const a=Math.min(limit,v.steer),gap=99-reach(a);
+    return at(-18,200,rect(99,-140,49,280,dark,'#666',5)+path('M0 0H120','#555',18)+
+      path(`M${-w/2} ${-h/2}h${w}v${h}h-${w}Z`,grey,1,'none',dash)+
+      rotate(a,tread(w,h,d.color)+path('M0 0V-95',white,2,'none',dash))+
+      dot(0,0,6,red,white)+path('M99 -140V140',red,3)+
+      path(`M${reach(a)} -130V-66M${reach(a)} -105h${gap}`,red,2))+
+      label(376,a+'° · '+(a===limit?'At limit':'Clear'));
+  }
+  function footprint(d,t){
+    const cols=d===tires[0]?10:8, rows=80/cols;
+    const u=Math.min(1,Math.max(0,2-Math.abs(t%6-3)));
+    return arrow(0,63,38,90)+at(0,215,repeat(80,i=>{
+      const x=(i%cols-cols/2+.5)*20,y=(Math.floor(i/cols)-rows/2+.5)*20;
+      return rect(x-9,y-9,18,18,i<Math.round(80*u)?red:'#444','none',2);
+    }))+label(351,Math.round(80*u)+' / 80 cells')+label(383,'Equal load & pressure',grey);
+  }
+  function corner(d,t,v){
+    const w=d.width*.88,shift=v.force*(d===tires[0]?.22:.36);
+    return arrow(-32,77,12+v.force,0)+
+      rect(-w/2,107,w,142,'none','#666',24)+
+      path(`M${-w/2} 244q-14 -8 ${shift} -121q4 -15 20 -15h${w-40}q16 0 20 15q${14-shift} 112 ${-shift} 121Z`,d.color,3,dark)+
+      rect(-w/2+shift+10,124,w-20,76,'#555',grey,6)+
+      path(`M${w/2+shift} 123q${14-shift} 112 ${-shift} 121`,red,5)+
+      path('M-135 248H135')+at(0,371,path('M0 0V-100',grey,2,'none',dash)+rotate(shift*.65,arrow(0,0,95,-90)))+
+      label(398,'Slip angle · exaggerated',grey);
+  }
+  function loose(d,t,v){
+    const mud=v.ground==='Mud', slip=Math.max(0,(v.throttle-(mud?30:48))/70)*(d===tires[0]?.75:1);
+    const cut=slip>.42 && t%2>1.3, drive=v.throttle*(cut?.55:1),travel=drive*(1-slip*(cut?.4:1));
+    const r=d.diameter*.13, sink=slip*46;
+    return rect(-140,235,280,62,mud?'#444':'#303030')+
+      repeat(36,i=>dot(134-((i*71+t*90*(1-slip))%268),243+i%5*11,2+i%3,'#777'))+
+      at(0,235-r+6+sink,wheel(d,r,t*5157/r,6))+
+      repeat(22,i=>{
+        const u=(t*2+i*.618)%1;
+        return dot(-32-u*100,237+sink/3-Math.sin(u*Math.PI)*slip*(55+i%6*16),mud?4:3,grey);
+      })+label(285,slip>.42?(cut?'Torque cut':'Traction control'):slip?'Wheelspin':'Rolling')+
+      label(326,'Tread speed')+rect(-110,333,220,6,'#444')+rect(-110,333,drive*2.2,6,red)+
+      label(370,'Road speed')+rect(-110,378,220,6,'#444')+rect(-110,378,travel*2.2,6,white);
+  }
+  const settings={
+    steer:['Steering',34,0,45],force:['Side force',65,0,100],throttle:['Throttle',80,0,100]
+  };
+  const chapters=[
+    [
+      ['Airflow',2,air,[],'Front and top views. Watch the air split around each leading edge.'],
+      ['Rolling',4,rolling,[],'The red line marks road contact. Dashed guides show how the tread bends as it enters the patch. The gentler i3 bend illustrates reduced flex. '],
+    ],
+    [
+      ['Water / Snow',1,surface,[],'Viewed from above, the tire moves down the page. Follow the white dots from the centre to either edge. The i3 tire is narrower, so each sideways journey is shorter. ']
+    ],
+    [['Clearance',2,steering,['steer'],'Turn until the inner shoulder meets the red chassis boundary. ']],
+    [
+      ['Footprint',1,footprint,[],'Each grid has 80 equal squares. The narrower footprint extends farther along the road.'],
+      ['Cornering',1,corner,['force'],'The rim moves sideways over the tread. Below, the dashed heading and red travel direction diverge.'],
+      ['Wheelspin',2,loose,['throttle','ground'],'When the tread moves faster than the car, the tire slips. Watch the traction control cut power.']
+    ]
+  ];
+  const sections=document.querySelectorAll('main > section');
+  chapters.forEach((steps,index)=>{
+    const prose=sections[index+2].querySelector('.prose');
+    const paragraphs=[...prose.children];
+    const lab=document.createElement('div'),figure=document.createElement('figure');
+    lab.className='lab'+(steps.length===1?' single':'');
+    figure.setAttribute('data-reading-time-exclude','');
+    figure.innerHTML=`<div class="lab-panel"><svg viewBox="0 0 600 410" role="img"></svg>
+      <nav aria-label="${sections[index+2].querySelector('h2').textContent}"><button></button></nav>
+      <div class="lab-controls"></div></div><figcaption aria-live="polite"></figcaption>`;
+    prose.before(lab);
+    lab.append(figure,prose);
+    const svg=figure.querySelector('svg'),nav=figure.querySelector('nav'),play=nav.firstChild;
+    const controls=figure.querySelector('.lab-controls'),caption=figure.querySelector('figcaption');
+    const values=Object.fromEntries(Object.entries(settings).map(([k,s])=>[k,s[1]]));
+    values.ground='Mud';
+    let active=-1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,time=3,last=0;
+    let manual=false;
+    const stages=steps.map(([name,count],i)=>{
+      const stage=document.createElement('div');
+      stage.className='stage';
+      if(name!=='Airflow' && name!=='Water / Snow' && name!=='Clearance' && name!=='Footprint' && name!=='Cornering' && name!=='Wheelspin') stage.innerHTML='<span class="label" data-reading-time-exclude>'+name+'</span>';
+      stage.append(...paragraphs.splice(0,count));
+      prose.append(stage);
+      const button=document.createElement('button');
+      button.textContent=name;
+      button.onclick=()=>{
+        select(i);
+        if(count && innerHeight>550){
+          const offset=matchMedia('(max-width:900px)').matches?figure.offsetHeight:0;
+          scrollBy(0,stage.getBoundingClientRect().top-offset-Math.max(0,(innerHeight-offset-stage.offsetHeight)/2));
+        }
+      };
+      nav.append(button);
+      return stage;
+    });
+    function draw(){
+      const [name,,render]=steps[active];
+      svg.innerHTML=path('M300 10V400','#333',1)+tires.map((d,i)=>at(150+i*300,0,
+        label(22,d.name,d.color)+label(48,d.size,grey)+render(d,time,values))).join('');
+      svg.setAttribute('aria-label',name+' · 205/55 R16 versus BMW i3 155/70 R19. '+caption.textContent);
+    }
+    function select(i){
+      if(i===active)return;
+      if(manual){
+        manual=false;
+        playing=true;
+        update();
+      }
+      active=i;
+      if(steps[i][0]==='Footprint')time=3;
+      const [name,,,keys,description]=steps[i];
+      caption.textContent=description;
+      stages.forEach((stage,j)=>{
+        stage.classList.toggle('current',j===i || !steps[i][1]);
+        nav.children[j+1].setAttribute('aria-pressed',j===i);
+      });
+      controls.replaceChildren();
+      for(const key of keys){
+        if(key==='ground'){
+          for(const material of ['Gravel','Mud']){
+            const button=document.createElement('button');
+            button.textContent=material;
+            button.setAttribute('aria-pressed',values.ground===material);
+            button.onclick=()=>{
+              values.ground=material;
+              controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button));
+              draw();
+            };
+            controls.append(button);
+          }
+          continue;
+        }
+        const [title,,min,max]=settings[key],wrap=document.createElement('label');
+        wrap.innerHTML=title+'<input type="range" min="'+min+'" max="'+max+'" value="'+values[key]+'">';
+        const input=wrap.querySelector('input');
+        input.oninput=()=>{values[key]=+input.value;draw()};
+        controls.append(wrap);
+      }
+      draw();
+    }
+    function sync(){
+      if(steps.length===1 || innerHeight<=550)return;
+      const line=(innerHeight+(matchMedia('(max-width:900px)').matches?figure.offsetHeight:0))/2;
+      
+      const i=stages.findIndex(s=>s.getBoundingClientRect().bottom>=line);
+      select(i<0?steps.length-1:i);
+    }
+    function tick(now){
+      if(!visible || !playing)return;
+      if(now-last>=40){
+        const dt=Math.min(.06,(now-last)/1000);
+        last=now;
+        const name=steps[active][0];
+        time+=dt*(name==='Wheelspin'?values.throttle/65:1);
+        if(name==='Clearance'||name==='Cornering'){
+          const key=steps[active][3][0], [,,min,max]=settings[key];
+          values[key]=Math.round(min+(max-min)*(.5-.5*Math.cos(time)));
+          controls.querySelector('input').value=values[key];
+        }
+        draw();
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    let frame;
+    function update(){
+      cancelAnimationFrame(frame);
+      play.textContent=playing?'Pause':'Play';
+      if(visible && playing)frame=requestAnimationFrame(tick);
+    }
+    play.onclick=()=>{manual=false;playing=!playing;update()};
+    controls.addEventListener('input',()=>{
+      if(playing && ['Clearance','Cornering'].includes(steps[active][0])){
+        manual=true;
+        playing=false;
+        update();
+      }
+    });
+    select(0);
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      if(visible)sync();
+      update();
+    }).observe(figure);
+    window.addEventListener('scroll',()=>{if(visible)sync()},{passive:true});
+    window.addEventListener('resize',sync);
+    update();
+  });
+})();
+</script>
+</body>
+</html>
