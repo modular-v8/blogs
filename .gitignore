@@ -1,15 +1,23 @@
 # Working files — kept local, not published to the public Pages repo
 */Draft.md
+*/publish.json
 */spec.md
+spec.md
+*/plan.md
+plan.md
 *.pdf
 */assets/Post Image.png
 .decisions/
 .claude/
 .env
 antipatterns.md
+index.template.html
+*-trial/
 
 # Tooling
+__pycache__/
 .serena/
+debug.log
 
 # OS / editor cruft
 Thumbs.db

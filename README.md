@@ -1,5 +1,53 @@
-# blogs
+# Blogs
 
-Hand-written interactive automotive blog pages. No framework, no build step — plain HTML, CSS and vanilla JS, deployed with GitHub Pages. The root index shows posts in a responsive grid, newest first.
+Hand-written interactive automotive blog pages. The site uses plain HTML, CSS, and vanilla JavaScript and is deployed with GitHub Pages. The homepage shows posts newest first. [Live site](https://modular-v8.github.io/blogs/)
 
-**Live:** https://modular-v8.github.io/blogs/
+## Before you start
+
+Put the finished `Draft.md` and your selected images in the post folder. Use an `assets/` subfolder for images. Tell Codex which image is the hero and provide the credits. If an image is yours, say so. `Post Image.png` is reserved for your thumbnail.
+
+Use a `#` title, introductory paragraphs, and `##` section headings. Put one reference per line under **Sources**. A Markdown reference such as `[Publisher - Article title](https://example.org/article)` keeps its label. For a bare URL, Codex checks the source and uses a readable title.
+
+## What you can ask Codex
+
+| Prompt | What you get |
+|---|---|
+| “Prepare `my-new-post` for review.” | An article preview, homepage card, and review report. Staging is skipped by default. |
+| “Draft the homepage card for `my-new-post`.” | Just the headline, description, and link text in chat. |
+| “Suggest images and animations for `my-new-post`.” | One still and one animation idea for each `##` section and each `###` subsection after the introduction, excluding Sources. |
+| “Polish the draft for `my-new-post`.” | A wording diff for you to review. |
+| “Approve P2 from run `<run-id>`.” | Codex resumes that run and applies the idea you selected. |
+| “Prepare a fresh trial of `<original-slug>`.” | A separate preview built from the trial draft and supplied assets, with fresh homepage copy unless you supply it. |
+| “Prepare `my-new-post` for review and stage the changes.” | A review report with the scoped staged changes and proposed commit message, or the reason staging is blocked. |
+
+## What happens behind the scenes
+
+1. **Read the post.** Codex uses the finished draft, any post spec, existing homepage wording, and the assets and credits you supplied. The workflow records rendering inputs in a local `publish.json`.
+2. **Draft missing copy and propose visuals.** Two writers independently draft homepage options, then an editor selects or refines one. Approved wording carries forward on routine reruns. The visual role proposes a still and an animation for each eligible section and subsection. The workflow uses a small set of relevant examples from earlier posts. The trial and its original are excluded from trial examples.
+3. **Render the preview.** The renderer builds the article and updates its homepage card. It keeps existing source labels, links image credits to the Sources list, and preserves protected custom content. Supplied and approved assets can appear in the baseline preview while new ideas await your approval. The report includes a run ID so Codex can resume it later.
+4. **Check and report.** Codex checks the article structure, image paths, credit links, and homepage card, then checks the two pages at desktop and mobile widths. The report lists rendering, structural checks, visual checks, and staging separately, with any outstanding checks or blockers. You decide when to commit and push.
+
+## Source code
+
+```text
+.
+├── blog_workflow.py          Runs the workflow and reports results
+├── blog_workflow_mcp.py      Optional chat entry point
+├── blog_workflow_workers.py  Runs workers and validates their output
+├── blog_workflow_state.py    Saves runs for approval and resume
+├── blog_workflow_review.py   Browser checks and screenshots
+├── blog_workflow_roles/
+│   ├── writer_engineering.yaml  Homepage copy from an engineering detail
+│   ├── writer_author.yaml       Homepage copy from the draft's voice
+│   ├── editor.yaml              Selects the homepage card
+│   ├── visual.yaml              Proposes stills and animations
+│   ├── implementer.yaml         Builds approved animation markup
+│   └── polish.yaml              Proposes wording edits
+├── blog_context.py           Selects examples from published posts
+├── blog-style.json           Stores editorial preferences and precedents
+├── prepare_blog.py           Renders, validates, and stages post changes
+├── md_to_blog.py             Converts Markdown into article HTML
+└── index.template.html       Article template and animation guide
+```
+
+Each role's YAML file holds its model, reasoning effort, and instructions. The runner controls when each role is called. The workflow uses Python, Git, and the signed-in Codex CLI.

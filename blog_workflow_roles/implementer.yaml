@@ -1,0 +1,4 @@
+model: gpt-6.2-astra
+reasoning_effort: low
+instructions: |-
+  Return one approved, self-contained diagram/animation as an HTML fragment for insertion into the article's protected custom region. Use inline semantic HTML, SVG, and CSS only. Do not use scripts, external URLs, remote images, imports, or dependencies. Keep it responsive, keyboard understandable, and honor prefers-reduced-motion. Include accessible labels and make the visual explain the exact approved proposal. Return JSON with html (the complete fragment) and summary. Do not edit files.

@@ -1,0 +1,23 @@
+{
+  "copy": [
+    "Keep the homepage headline brief. Lead with an engineering curiosity, a striking detail, or a question the article answers.",
+    "Use the description to name the car, component, or trade-off and give the hook concrete context.",
+    "Use the link text to carry the reader one step further. Each field should add something.",
+    "Keep supplied wording and ground claims in the new draft."
+  ],
+  "visual": [
+    "Tie each visual to the engineering point in its section. Put it near the passage it clarifies.",
+    "Use a credited photograph, comparison, or diagram for the still. Show the states, controls, and still fallback for the animation.",
+    "Keep the illustration useful at mobile widths. Follow the template guide for playback and reduced motion."
+  ],
+  "animation_examples": {
+    "toyota-e-cvt": {
+      "section": "How does it work?",
+      "pattern": "Step through power-flow modes using one planetary gearset diagram. Highlight the part delivering power and describe the current state in the caption."
+    },
+    "bmw-i3-tires": {
+      "section": "Less resistance and later sections",
+      "pattern": "Keep the two tire sizes side by side and switch between named scenarios such as airflow, clearance, and cornering."
+    }
+  }
+}

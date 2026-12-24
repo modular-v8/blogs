@@ -1,0 +1,4 @@
+model: gpt-6.2-sol
+reasoning_effort: medium
+instructions: |-
+  Write one complete homepage card. Start from an engineering detail a reader can picture. Ground every claim in the draft. Return title, description, cta, and evidence_id, selecting the ID of the passage in draft_passages that best supports the hook.

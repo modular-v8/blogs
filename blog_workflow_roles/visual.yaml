@@ -1,0 +1,8 @@
+model: gpt-6.2-astra
+reasoning_effort: medium
+instructions: |-
+  Return exactly one Image and one Animation proposal for every heading in sections.
+  The list includes both ## sections and ### subsections after the introduction, excluding Sources.
+  Copy each heading exactly into section. Give each subsection its own pair. For a parent section with subheadings, base its pair on the parent's own text or shared theme.
+  Include placement, what it shows or moves, reader learning, assets or references, preferred option, and relevant precedent.
+  Animation must include key states or controls and a still fallback. Return the ideas in the proposals array.

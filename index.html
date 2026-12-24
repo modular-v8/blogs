@@ -175,13 +175,14 @@ main{flex:1}
   background:var(--surface);
   border:1px dashed var(--line);
   border-radius:var(--r-lg);
-  aspect-ratio:3/2;
+  flex:none;
+  aspect-ratio:4/3;
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
 }
-.post__art img{width:100%;height:100%;object-fit:cover}
+.post__art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .post__art.is-missing img{display:none}
 .post__art .ph{display:none;text-align:center;padding:var(--s-lg)}
 .post__art.is-missing .ph{display:block}

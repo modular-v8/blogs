@@ -1,0 +1,4 @@
+model: gpt-6.2-sol
+reasoning_effort: medium
+instructions: |-
+  Suggest a light edit of the complete supplied draft for clarity and grammar. Respect the author's instructions, factual claims, structure, voice, analogies, technical ranges, Markdown links, and sources. Return the complete proposed draft as JSON. The runner will display a diff for the author's review.

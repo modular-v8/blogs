@@ -1,0 +1,440 @@
+"""Fixed-sequence blog workflow CLI for preparation, proposals, and review."""
+import argparse, json, re
+from contextlib import redirect_stdout
+from difflib import unified_diff
+from io import StringIO
+from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+import blog_workflow_state as state
+import blog_workflow_workers as workers
+import blog_context
+from blog_workflow_review import review
+from md_to_blog import ROOT, MissingSourceTitles, blocks
+
+CARD = ("title", "description", "cta")
+def brief(draft, kind, excludes=()):
+    slug = draft.parent.name
+    excluded = {slug, blog_context.TRIAL.sub("", slug), *excludes}
+    style = json.loads((ROOT / "blog-style.json").read_text(encoding="utf-8-sig"))
+    catalog = blog_context.load_catalog(blog_context.default_cache())
+    return blog_context.make_brief(catalog, style, draft.read_text(encoding="utf-8-sig"), excluded, kind)
+def card_from_config(folder):
+    path = folder / "publish.json"
+    if not path.exists(): return {}, {}
+    config = json.loads(path.read_text(encoding="utf-8-sig"))
+    card = config.get("card", {})
+    return config, {k: card[k] for k in CARD if isinstance(card.get(k), str) and card[k].strip()}
+def save_config(folder, config):
+    path = folder / "publish.json"
+    path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def validate_card(card):
+    if any(not isinstance(card.get(k), str) or not card[k].strip() for k in CARD): raise ValueError("Editor result must contain nonempty title, description, and cta.")
+    if not isinstance(card.get("pattern"), str) or not card["pattern"].strip(): raise ValueError("Editor must name the pattern behind its choice.")
+    for value in (card["title"], card["description"], card["cta"]):
+        if len(value) > 180: raise ValueError("Card field exceeds the 180 character limit.")
+    return {k: card[k] for k in CARD}
+def get_card(folder, record, force=False, excludes=(), persist=True):
+    config, known = card_from_config(folder)
+    if force:
+        known = {}
+    known.update(record.get("inputs", {}).get("card", {}))
+    if len(known) == 3 and not force:
+        record["steps"]["copy"] = {"status": "skipped", "reason": "All card fields already supplied", "result": known}
+        return known
+    draft = (folder / "Draft.md").read_text(encoding="utf-8-sig")
+    passages = copy_passages(draft)
+    if not passages:
+        raise ValueError("The draft has no passages to ground homepage copy.")
+    context = {"draft_passages": passages, "examples": brief(folder / "Draft.md", "copy", excludes),
+               "author_supplied": known}
+    roles = ("writer_engineering", "writer_author")
+    failures = []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        pending = {pool.submit(workers.run_role, role, context): role for role in roles
+                   if record["steps"].get(role, {}).get("status") != "success"}
+        for future in as_completed(pending):
+            role = pending[future]
+            try:
+                result = future.result()
+                result = validate_worker_card(result, role, passages)
+            except Exception as exc:
+                record["steps"][role] = {"status": "failed", "reason": str(exc)}
+                state.save(record)
+                failures.append(f"Worker {role} failed: {exc}")
+                continue
+            record["steps"][role] = {"status": "success", "result": result}
+            state.save(record)
+    if failures:
+        raise RuntimeError("\n".join(failures))
+    editor = workers.run_role("editor", {**context, "options": [record["steps"][role]["result"] for role in roles]})
+    editor = validate_worker_card(editor, "editor", passages)
+    selected = validate_card(editor)
+    for key, value in known.items(): selected[key] = value
+    if persist:
+        config.setdefault("card", {}).update(selected)
+        save_config(folder, config)
+    record["steps"]["copy"] = {"status": "success", "result": selected, "pattern": editor["pattern"],
+                               "evidence_id": editor["evidence_id"], "evidence": editor["evidence"]}
+    state.save(record)
+    return selected
+def copy_passages(draft):
+    body = re.split(r"^#{2,3}[ \t]+Sources[ \t]*#*[ \t]*$", draft, maxsplit=1, flags=re.I | re.M)[0]
+    blocks = [block.strip() for block in re.split(r"\n[ \t]*\n", body) if block.strip()]
+    return {f"D{number}": block for number, block in enumerate(blocks, 1)}
+
+
+def validate_worker_card(result, role, passages):
+    for key in CARD:
+        if not isinstance(result.get(key), str) or not result[key].strip():
+            raise ValueError(f"Worker {role} output missing {key}.")
+    evidence_id = result.get("evidence_id")
+    if not isinstance(evidence_id, str) or evidence_id not in passages:
+        raise ValueError(f"Worker {role} did not select a valid draft passage ID.")
+    return {**result, "evidence": passages[evidence_id]}
+def eligible_sections(draft):
+    sections = []
+    in_intro = True
+    for level, heading in blocks(draft):
+        if level not in {"h2", "h3"}:
+            continue
+        if heading.casefold() == "sources":
+            break
+        if level == "h2":
+            in_intro = heading.casefold() in {"intro", "introduction"}
+        if not in_intro:
+            sections.append(heading)
+    if len(set(sections)) != len(sections):
+        raise ValueError("Give each visual section and subsection a unique heading.")
+    return sections
+def get_visual(folder, record):
+    if "visual" in record["steps"] and record["steps"]["visual"].get("status")=="success": return record["steps"]["visual"]["result"]
+    draft=(folder/"Draft.md").read_text(encoding="utf-8-sig")
+    assets=[]
+    if (folder/"assets").exists(): assets=[f"assets/{p.name}" for p in (folder/"assets").iterdir() if p.is_file() and p.name.casefold()!="post image.png"]
+    guide=(ROOT/"index.template.html").read_text(encoding="utf-8")
+    excludes = [record["original"]] if record.get("original") else []
+    context={"draft":draft,"sections":eligible_sections(draft),"assets":assets,"animation_guide":guide,"brief":brief(folder/"Draft.md","visual",excludes)}
+    result=workers.run_role("visual",context)
+    proposals=result.get("proposals") if isinstance(result,dict) else None
+    if not isinstance(proposals,list): raise ValueError("Visual worker must return proposals array.")
+    expected=set(context["sections"]); covered={x.get("section") for x in proposals if isinstance(x,dict)}
+    if covered != expected or len(proposals)!=2*len(expected): raise ValueError("Visual output must contain exactly two proposals for every eligible section.")
+    for section in expected:
+        items=[x for x in proposals if x.get("section")==section]
+        if {x.get("type") for x in items}!={"Image","Animation"}: raise ValueError(f"Visual section {section!r} needs one Image and one Animation proposal.")
+        for item in items:
+            if not all(isinstance(item.get(k), str) and item[k].strip() for k in ("placement","purpose")) or "preferred" not in item: raise ValueError(f"Incomplete visual proposal in {section!r}.")
+            if item["type"]=="Animation" and (not (item.get("states") or item.get("controls")) or not item.get("still_fallback")): raise ValueError(f"Animation proposal in {section!r} needs states/controls and a still fallback.")
+    by_section = {(item["section"], item["type"]): item for item in proposals}
+    proposals = [by_section[section, kind] for section in context["sections"] for kind in ("Image", "Animation")]
+    record["steps"]["visual"]={"status":"success","result":proposals}
+    state.save(record)
+    return proposals
+def report(record, card=None, proposals=None):
+    print(f"Run: {record['id']}  Post: {record['slug']}  Intent: {record['intent']}")
+    if card:
+        print("Card:")
+        for key in CARD: print(f"  {key}: {card[key]}")
+    if proposals:
+        print("Visual proposals (approval required by ID):")
+        for i, proposal in enumerate(proposals, 1):
+            proposal_id = f"P{i}"
+            approval = record.get("steps", {}).get("implementation", {}).get(proposal_id, {})
+            print(f"  {proposal_id} [{proposal['section']} / {proposal['type']}] {proposal['title']}")
+            for key in ("description", "placement", "purpose", "preferred", "states", "controls",
+                        "still_fallback", "assets", "references", "precedent"):
+                value = proposal.get(key)
+                if value:
+                    print(f"    {key.replace('_', ' ').capitalize()}: {', '.join(value) if isinstance(value, list) else value}")
+            if approval:
+                print(f"    Implementation: {approval['status']} {approval.get('reason', '')}")
+    steps = record["steps"]
+    rendered = steps.get("render", {})
+    browser = steps.get("review", {})
+    staged = steps.get("staging", {})
+    print(f"Rendered: {rendered.get('status', 'pending')}")
+    print(f"Structurally checked: {'passed' if rendered.get('status') == 'success' else 'pending'}")
+    print(f"Visually checked: {browser.get('status', 'pending')} {browser.get('reason', '')}")
+    for check in browser.get("checks", []):
+        print(f"  {check['page']} {check['width']} px: {check.get('loaded', 0)}/{check.get('images', 0)} images. Evidence: {check['evidence']}")
+    print(f"Staged: {staged.get('status', 'skipped' if record['mode']=='preview' else 'pending')} {staged.get('reason', '')}")
+    if rendered.get("details"):
+        print(rendered["details"])
+    if staged.get("details"):
+        print(staged["details"])
+    if record.get("unused_assets"):
+        print("Supplied images available for review: " + ", ".join(record["unused_assets"]))
+    if record.get("failure"):
+        print(f"Workflow blocked at {record['failure']['step']}: {record['failure']['reason']}")
+    if "polish" in steps:
+        print("Proposed draft changes:")
+        print(steps["polish"]["diff"] or "No wording changes proposed.")
+
+
+class SourceTitle(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.inside = False
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self.inside = True
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.inside = False
+
+    def handle_data(self, data):
+        if self.inside:
+            self.parts.append(data)
+
+
+def checked_title(url):
+    parsed = urlsplit(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return None
+    try:
+        request = Request(url, headers={"User-Agent": "Mozilla/5.0 (Blog source verification)"})
+        with urlopen(request, timeout=6) as page:
+            if page.headers.get_content_type() not in {"text/html", "application/xhtml+xml"}:
+                return None
+            parser = SourceTitle()
+            parser.feed(page.read(262144).decode(page.headers.get_content_charset() or "utf-8", errors="replace"))
+    except (OSError, ValueError, LookupError):
+        return None
+    title = " ".join(" ".join(parser.parts).split())
+    if not title or any(marker in title.casefold() for marker in ("access denied", "just a moment", "page not found")):
+        return None
+    return title
+
+
+def render_and_review(folder, record, markup=None):
+    import prepare_blog
+
+    def render(no_stage):
+        output = StringIO()
+        options = {} if markup is None else {"workflow_html": markup}
+        with redirect_stdout(output):
+            prepare_blog.prepare(folder, no_stage=no_stage, **options)
+        return "\n".join(line for line in output.getvalue().splitlines() if not line.startswith(
+            ("Rendered:", "Structurally checked:", "Visually checked:", "Staged:")))
+
+    config, _ = card_from_config(folder)
+    if not any(image.get("at") == "hero" for image in config.get("images", [])
+               if Path(image.get("file", "")).name.casefold() != "post image.png"):
+        candidates = sorted(p.name for p in (folder / "assets").glob("*") if p.is_file()
+                            and p.name.casefold() != "post image.png")
+        raise ValueError("Provide the hero image, its alt text and source in publish.json. Supplied files: "
+                         + (", ".join(candidates) or "none"))
+    try:
+        details = render(True)
+    except MissingSourceTitles as error:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            titles = dict(zip(error.urls, pool.map(checked_title, error.urls)))
+        config.setdefault("source_titles", {}).update({url: title for url, title in titles.items() if title})
+        save_config(folder, config)
+        record["fingerprint"] = state.fingerprint(workflow_inputs(folder))
+        state.save(record)
+        details = render(True)
+    record["steps"]["render"] = {"status": "success", "details": details}
+    chosen = {item["file"] for item in config.get("images", [])}
+    record["unused_assets"] = sorted(p.name for p in (folder / "assets").glob("*")
+                                      if p.is_file() and p.name.casefold() != "post image.png"
+                                      and p.suffix.casefold() in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".svg"}
+                                      and f"assets/{p.name}" not in chosen)
+    paths = [ROOT / "index.html", folder / "index.html", *workflow_inputs(folder)]
+    rendered_fingerprint = state.fingerprint(paths)
+    browser = review(ROOT, folder.name, state.state_root() / "evidence" / record["id"])
+    record["steps"]["review"] = browser
+    if record["mode"] == "preview":
+        record["steps"]["staging"] = {"status": "skipped"}
+    elif browser["status"] in {"blocked", "failed"}:
+        record["steps"]["staging"] = {"status": "pending", "reason": "Browser checks need attention."}
+    elif state.fingerprint(paths) != rendered_fingerprint:
+        record["steps"]["staging"] = {"status": "pending", "reason": "Files changed during review."}
+    else:
+        try:
+            details = render(False)
+            record["steps"]["staging"] = {"status": "complete", "details": details}
+        except (OSError, ValueError) as error:
+            record["steps"]["staging"] = {"status": "blocked", "reason": str(error)}
+    record["fingerprint"] = state.fingerprint(workflow_inputs(folder))
+    state.save(record)
+def workflow_inputs(folder):
+    paths=[folder/"Draft.md",folder/"spec.md",folder/"publish.json",ROOT/"blog-style.json",ROOT/"index.template.html"]
+    paths.extend(workers.role_files())
+    if (folder/"assets").is_dir(): paths.extend(p for p in (folder/"assets").iterdir() if p.is_file())
+    return paths
+def start(args):
+    folder=(ROOT/args.folder).resolve()
+    if folder.parent!=ROOT or not (folder/"Draft.md").is_file(): raise ValueError("Post folder must contain Draft.md directly under repository root.")
+    mode="preview" if args.no_stage or args.trial else "normal"
+    if args.trial and not args.original: raise ValueError("--trial requires --original SLUG.")
+    if args.trial and folder.name==args.original: raise ValueError("A trial must use a separate slug.")
+    inputs = getattr(args, "inputs", None)
+    if inputs and args.intent not in {"prepare", "copy"}:
+        raise ValueError("Manifest inputs require a preparation or copy request.")
+    if inputs and (not isinstance(inputs, dict) or set(inputs) - {"card", "article_title", "images", "source_titles"}):
+        raise ValueError("Manifest inputs accept card, article_title, images, and source_titles.")
+    if inputs and any(not isinstance(inputs[key], expected) for key, expected in
+                      (("card", dict), ("article_title", str), ("images", list), ("source_titles", dict))
+                      if key in inputs):
+        raise ValueError("Manifest inputs require a card object, article-title string, image array and source-title object.")
+    if inputs and any(key not in CARD or not isinstance(value, str) or not value.strip()
+                      for key, value in inputs.get("card", {}).items()):
+        raise ValueError("Card inputs must be nonempty title, description, or cta text.")
+    files=workflow_inputs(folder)
+    record=state.new_record(folder.name,args.intent,mode,state.fingerprint(files)); record["original"]=args.original
+    record["inputs"] = inputs or {}
+    state.save(record)
+    advance(folder, record)
+
+
+def advance(folder, record):
+    """Resume unfinished steps and retain a report even when a step fails."""
+    intent = record["intent"]
+    original = record.get("original")
+    steps = record["steps"]
+    card = steps.get("copy", {}).get("result")
+    proposals = steps.get("visual", {}).get("result")
+    record.pop("failure", None)
+    step = "copy"
+    try:
+        if intent in {"prepare", "copy"} and card is None:
+            inputs = record.get("inputs", {})
+            if inputs and intent == "prepare":
+                config, _ = card_from_config(folder)
+                config.update({key: value for key, value in inputs.items() if key not in {"card", "source_titles"}})
+                for key in ("card", "source_titles"):
+                    if key in inputs:
+                        config.setdefault(key, {}).update(inputs[key])
+                save_config(folder, config)
+            card = get_card(folder, record, force=bool(original), excludes=[original] if original else [],
+                            persist=intent == "prepare")
+        if intent == "polish" and "polish" not in steps:
+            step = "polish"
+            original_text = (folder / "Draft.md").read_text(encoding="utf-8-sig")
+            spec = folder / "spec.md"
+            result = workers.run_role("polish", {"draft": original_text,
+                                                "post_spec": spec.read_text(encoding="utf-8-sig") if spec.is_file() else ""})
+            if not result["draft"].strip():
+                raise ValueError("Polish role returned an empty draft.")
+            diff = unified_diff(original_text.splitlines(), result["draft"].splitlines(),
+                                "Draft.md", "Proposed draft", lineterm="")
+            steps["polish"] = {"status": "success", "diff": "\n".join(diff)}
+        step = "visual proposals"
+        if intent in {"prepare", "visuals"} and proposals is None:
+            proposals = get_visual(folder, record)
+        step = "approved visuals"
+        markup = implement_approved(folder, record, proposals, record["approvals"]) if record["approvals"] else None
+        step = "render and review"
+        if intent == "prepare" or record["approvals"]:
+            render_and_review(folder, record, markup)
+        record["status"] = "ready"
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError) as error:
+        record["status"] = "blocked"
+        record["failure"] = {"step": step, "reason": str(error)}
+    finally:
+        record["fingerprint"] = state.fingerprint(workflow_inputs(folder))
+        state.save(record)
+    report(record, card, proposals)
+class FragmentCheck(HTMLParser):
+    VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
+    def __init__(self): super().__init__(); self.stack=[]; self.errors=[]
+    def handle_starttag(self,tag,attrs):
+        values=dict(attrs)
+        if tag in {"script","iframe","object","embed","base","form"}: self.errors.append(f"forbidden element <{tag}>")
+        if any(name.startswith("on") for name in values): self.errors.append(f"event handler on <{tag}>")
+        if "src" in values: self.errors.append(f"external or local src attribute on <{tag}>")
+        if any(value and not value.startswith("#") for name, value in attrs if name in {"href", "xlink:href"}):
+            self.errors.append("nonlocal link or asset")
+        if tag not in self.VOID: self.stack.append(tag)
+    def handle_endtag(self,tag):
+        if tag in self.VOID: return
+        if not self.stack or self.stack[-1]!=tag: self.errors.append(f"unbalanced </{tag}>")
+        else: self.stack.pop()
+
+def implement_approved(folder, record, proposals, approved):
+    draft=(folder/"Draft.md").read_text(encoding="utf-8-sig")
+    guide=(ROOT/"index.template.html").read_text(encoding="utf-8")
+    chunks=[]
+    for proposal_id in approved:
+        proposal=proposals[int(proposal_id[1:])-1]
+        previous = record["steps"].get("implementation", {}).get(proposal_id, {})
+        section_slug = f"{record['id'].split('-')[-1].upper()}{proposal_id}"
+        if previous.get("status") == "success":
+            if previous.get("html"):
+                chunks.append(f"<!-- workflow-visual {section_slug} START -->\n{previous['html']}\n<!-- workflow-visual {section_slug} END -->")
+            continue
+        if proposal["type"]=="Image":
+            config,_=card_from_config(folder)
+            asset=next((x for x in proposal.get("assets",[]) if isinstance(x,str) and (folder/x).is_file() and (folder/x).resolve().parent==(folder/"assets").resolve()),None)
+            source_entry = next((item for item in config.get("images", []) if item.get("file") == asset), None)
+            if source_entry:
+                sources = source_entry.get("sources", [source_entry.get("source")])
+            else:
+                sources = proposal.get("references", [])
+            if not asset:
+                reason="No supplied asset named by this approved proposal exists in the post assets folder."
+            elif not sources or any(src!="original" and src not in config.get("source_titles",{}) for src in sources):
+                reason="The approved image needs an explicit source mapping and checked title before it can enter the manifest."
+            else:
+                images = config.setdefault("images", [])
+                if not any(item.get("file") == asset and item.get("at") == proposal["section"] for item in images):
+                    images.append({"file":asset,"at":proposal["section"],"alt":proposal["description"][:180],"caption":proposal["purpose"],"sources":sources})
+                    save_config(folder,config)
+                    record["fingerprint"] = state.fingerprint(workflow_inputs(folder))
+                record["steps"].setdefault("implementation",{})[proposal_id]={"status":"success","result":"Added approved supplied image to publish.json"}
+                state.save(record)
+                continue
+            record["steps"].setdefault("implementation",{})[proposal_id]={"status":"blocked","reason":reason}
+            state.save(record)
+            continue
+        role_input={"draft":draft,"section":proposal["section"],"approved_proposal":proposal,"animation_guide":guide}
+        try: result=workers.run_role("implementer",role_input)
+        except Exception as exc:
+            record["steps"].setdefault("implementation",{})[proposal_id]={"status":"failed","reason":str(exc)}; state.save(record); raise
+        fragment=result["html"]
+        check=FragmentCheck(); check.feed(fragment); check.close()
+        if check.errors or check.stack: raise ValueError(f"Approved animation {proposal_id} failed markup validation: {check.errors or check.stack}")
+        if re.search(r"(?:url\s*\(|@import|https?://|javascript:|data:)", fragment, re.I):
+            raise ValueError(f"Approved animation {proposal_id} contains an unsupported URL or import.")
+        chunks.append(f"<!-- workflow-visual {section_slug} START -->\n{fragment}\n<!-- workflow-visual {section_slug} END -->")
+        record["steps"].setdefault("implementation",{})[proposal_id]={"status":"success","summary":result["summary"],"html":fragment}
+        state.save(record)
+    return "\n".join(chunks)
+
+def resume(args):
+    if not re.fullmatch(r"\d{8}T\d{6}Z-[0-9a-f]{6}",args.run_id): raise ValueError("Invalid run ID.")
+    record=state.load(args.run_id)
+    if record.get("version")!=1: raise ValueError("Unsupported workflow record version.")
+    folder=ROOT/record["slug"]
+    if folder.parent!=ROOT or not (folder/"Draft.md").is_file(): raise ValueError("Saved post folder is missing or invalid.")
+    if state.fingerprint(workflow_inputs(folder))!=record["fingerprint"]: raise ValueError("Draft, assets, editorial preferences, or role settings changed since this run. Review affected results before reusing them.")
+    proposals=record.get("steps",{}).get("visual",{}).get("result",[])
+    known={f"P{i}":p for i,p in enumerate(proposals,1)}
+    unknown=set(args.approve)-set(known)
+    if unknown: raise ValueError("Unknown proposal IDs: "+", ".join(sorted(unknown)))
+    record["approvals"]=sorted(set(record.get("approvals",[]))|set(args.approve)); state.save(record)
+    advance(folder, record)
+def main():
+    parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest="command",required=True)
+    for intent in ("prepare", "copy", "visuals", "polish"):
+        command = sub.add_parser(intent)
+        command.add_argument("folder")
+        command.add_argument("--no-stage", action="store_true")
+        command.add_argument("--trial", action="store_true")
+        command.add_argument("--original")
+        command.add_argument("--inputs", type=json.loads)
+        command.set_defaults(func=start, intent=intent)
+    p=sub.add_parser("resume"); p.add_argument("run_id"); p.add_argument("--approve",action="append",default=[]); p.set_defaults(func=resume)
+    args=parser.parse_args()
+    try:
+        with state.locked():
+            args.func(args)
+    except (OSError,ValueError,RuntimeError,KeyError,TypeError) as exc: parser.exit(1,f"Workflow stopped: {exc}\n")
+if __name__=="__main__": main()

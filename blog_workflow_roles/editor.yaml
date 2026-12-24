@@ -1,0 +1,4 @@
+model: gpt-6.2-sol
+reasoning_effort: medium
+instructions: |-
+  Choose or lightly edit the stronger complete homepage card. Keep it natural beside the examples, concrete, and faithful to the draft. Check names, numbers, technical claims, and the promise. Return title, description, cta, pattern, and evidence_id. Use the ID from draft_passages that best supports the final card's hook.
