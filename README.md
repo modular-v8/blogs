@@ -4,7 +4,7 @@ Hand-written interactive automotive blog pages. The site uses plain HTML, CSS, a
 
 ## Before you start
 
-Put the finished `Draft.md` and your selected images in the post folder. Use an `assets/` subfolder for images. Tell Codex which image is the hero and provide the credits. If an image is yours, say so. `Post Image.png` is reserved for your thumbnail.
+Put each post in `blogs/<post-slug>/`, with the finished `Draft.md` and your selected images in its `assets/` subfolder. Tell Codex which image is the hero and provide the credits. If an image is yours, say so. `Post Image.png` is reserved for your thumbnail. A slug such as `my-new-post` is enough to identify the folder in workflow commands.
 
 Use a `#` title, introductory paragraphs, and `##` section headings. Put one reference per line under **Sources**. A Markdown reference such as `[Publisher - Article title](https://example.org/article)` keeps its label. For a bare URL, Codex checks the source and uses a readable title.
 
@@ -31,6 +31,8 @@ Use a `#` title, introductory paragraphs, and `##` section headings. Put one ref
 
 ```text
 .
+├── assets/                   Shared site styles and scripts
+├── blogs/                    Published posts and local drafts
 ├── blog_workflow.py          Runs the workflow and reports results
 ├── blog_workflow_mcp.py      Optional chat entry point
 ├── blog_workflow_workers.py  Runs workers and validates their output

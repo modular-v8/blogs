@@ -37,7 +37,7 @@ class Examples(HTMLParser):
         values = dict(attrs)
         classes = values.get("class", "").split()
         if tag == "a" and "post" in classes:
-            match = re.fullmatch(r"(?:\./)?([a-z0-9-]+)/(?:index\.html)?", values.get("href", ""))
+            match = re.fullmatch(r"(?:\./)?blogs/([a-z0-9-]+)/(?:index\.html)?", values.get("href", ""))
             if match:
                 self.card = match[1]
                 self.cards[self.card] = {}
@@ -109,7 +109,7 @@ def load_catalog(cache):
     catalog["home"] = extract(ROOT / "index.html", previous.get("home", {}),
                               lambda html: {"cards": html.cards})
     for slug, card in catalog["home"]["cards"].items():
-        article = ROOT / slug / "index.html"
+        article = ROOT / "blogs" / slug / "index.html"
         if TRIAL.search(slug) or not article.is_file() or not all(k in card for k in FIELDS.values()):
             continue
         old = previous.get("posts", {}).get(slug, {})

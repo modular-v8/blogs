@@ -1,12 +1,12 @@
 # Working files — kept local, not published to the public Pages repo
-*/Draft.md
-*/publish.json
-*/spec.md
+blogs/*/Draft.md
+blogs/*/publish.json
+blogs/*/spec.md
 spec.md
-*/plan.md
+blogs/*/plan.md
 plan.md
 *.pdf
-*/assets/Post Image.png
+blogs/*/assets/Post Image.png
 .decisions/
 .claude/
 .env

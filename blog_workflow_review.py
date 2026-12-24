@@ -19,11 +19,11 @@ from urllib.parse import unquote, urlsplit
 class PreviewHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parts = unquote(urlsplit(self.path).path).strip("/").split("/")
-        allowed = parts in ([""], ["index.html"]) or (
-            len(parts) == 1 and self.path.endswith("/")
-        ) or (len(parts) == 2 and (parts[0] == "assets" or parts[1] == "index.html")) or (
-            len(parts) >= 3 and parts[1] == "assets"
-        )
+        allowed = (parts in ([""], ["index.html"]) or
+                   (len(parts) == 2 and parts[0] == "assets") or
+                   (len(parts) == 2 and parts[0] == "blogs" and self.path.endswith("/")) or
+                   (len(parts) == 3 and parts[0] == "blogs" and parts[2] == "index.html") or
+                   (len(parts) >= 4 and parts[0] == "blogs" and parts[2] == "assets"))
         if not allowed or any(part.startswith(".") or "\\" in part or ":" in part for part in parts):
             self.send_error(404)
             return
@@ -152,7 +152,7 @@ def check_page(call, session, url, width, slug, article, output):
     navigation = call("Page.navigate", {"url": url}, session)
     if navigation.get("errorText"):
         raise RuntimeError(navigation["errorText"])
-    card_selector = f'a.post[href="{slug}/"]'
+    card_selector = f'a.post[href="blogs/{slug}/"]'
     js = """(() => {
         if (location.href !== URL || document.readyState !== 'complete') return null;
         const scope = ARTICLE ? document : document.querySelector(CARD);
@@ -209,7 +209,7 @@ def review(root, slug, output_dir):
                         for width in (390, 1440):
                             for page in ("homepage", "article"):
                                 article = page == "article"
-                                checks.append(check_page(call, session, base + (slug + "/" if article else ""),
+                                checks.append(check_page(call, session, base + ("blogs/" + slug + "/" if article else ""),
                                                          width, slug, article, output / f"{page}-{width}.png"))
                     break
                 except (ImportError, OSError, RuntimeError, ValueError, TimeoutError) as error:
@@ -238,12 +238,13 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.slug) or not (root / args.slug / "index.html").is_file():
+    slug = args.slug.removeprefix("blogs/").removesuffix("/")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or not (root / "blogs" / slug / "index.html").is_file():
         parser.error("Choose a post folder with an existing index.html.")
-    output = (args.output or state_root() / "evidence" / args.slug).resolve()
+    output = (args.output or state_root() / "evidence" / slug).resolve()
     if output.is_relative_to(root):
         parser.error("Keep review screenshots outside the repository.")
-    result = review(root, args.slug, output)
+    result = review(root, slug, output)
     print(json.dumps(result, indent=2))
     return int(result["status"] in {"blocked", "failed"})
 

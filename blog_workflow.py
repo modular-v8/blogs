@@ -270,8 +270,9 @@ def workflow_inputs(folder):
     if (folder/"assets").is_dir(): paths.extend(p for p in (folder/"assets").iterdir() if p.is_file())
     return paths
 def start(args):
-    folder=(ROOT/args.folder).resolve()
-    if folder.parent!=ROOT or not (folder/"Draft.md").is_file(): raise ValueError("Post folder must contain Draft.md directly under repository root.")
+    supplied = Path(args.folder)
+    folder = ((ROOT / "blogs" / supplied) if len(supplied.parts) == 1 else (ROOT / supplied)).resolve()
+    if folder.parent!=ROOT/"blogs" or not (folder/"Draft.md").is_file(): raise ValueError("Post folder must contain Draft.md directly under blogs/.")
     mode="preview" if args.no_stage or args.trial else "normal"
     if args.trial and not args.original: raise ValueError("--trial requires --original SLUG.")
     if args.trial and folder.name==args.original: raise ValueError("A trial must use a separate slug.")
@@ -412,8 +413,8 @@ def resume(args):
     if not re.fullmatch(r"\d{8}T\d{6}Z-[0-9a-f]{6}",args.run_id): raise ValueError("Invalid run ID.")
     record=state.load(args.run_id)
     if record.get("version")!=1: raise ValueError("Unsupported workflow record version.")
-    folder=ROOT/record["slug"]
-    if folder.parent!=ROOT or not (folder/"Draft.md").is_file(): raise ValueError("Saved post folder is missing or invalid.")
+    folder=ROOT/"blogs"/record["slug"]
+    if folder.parent!=ROOT/"blogs" or not (folder/"Draft.md").is_file(): raise ValueError("Saved post folder is missing or invalid.")
     if state.fingerprint(workflow_inputs(folder))!=record["fingerprint"]: raise ValueError("Draft, assets, editorial preferences, or role settings changed since this run. Review affected results before reusing them.")
     proposals=record.get("steps",{}).get("visual",{}).get("result",[])
     known={f"P{i}":p for i,p in enumerate(proposals,1)}

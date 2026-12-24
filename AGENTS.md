@@ -1,5 +1,7 @@
 # Blog workflow
 
+Keep each post folder under `blogs/<slug>/`. The workflow accepts either the slug or its `blogs/<slug>` path.
+
 Use the fixed workflow for blog requests. From Codex chat, call `start_blog_workflow` and `resume_blog_workflow` when the local MCP tools are available. Otherwise, invoke the corresponding subcommand of `blog_workflow.py`. The [README](README.md) explains what the user can ask for and what the workflow does.
 
 | What the user wants | Workflow action |

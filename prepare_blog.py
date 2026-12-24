@@ -82,7 +82,7 @@ def update_home(page, slug, card):
     grid = '<div class="posts__grid">'
     if page.count(grid) != 1:
         raise ValueError("Expected one homepage posts grid.")
-    pattern = rf'<a class="post" href="{re.escape(slug)}/">.*?</a>'
+    pattern = rf'<a class="post" href="blogs/{re.escape(slug)}/">.*?</a>'
     matches = list(re.finditer(pattern, page, re.S))
     if len(matches) > 1:
         raise ValueError(f"Duplicate homepage cards for {slug}.")
@@ -177,17 +177,17 @@ def article_assets(folder, article):
 
 
 def prepare(folder, *, no_stage=False, workflow_html=""):
-    if folder.parent != ROOT or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", folder.name):
-        raise ValueError("Choose a post folder under the repository root with a lowercase URL slug.")
+    if folder.parent != ROOT / "blogs" or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", folder.name):
+        raise ValueError("Choose a post folder under blogs/ with a lowercase URL slug.")
     config, card, figures = load_inputs(folder)
     article, count = prepare_article(folder, config, figures, workflow_html)
     hero = next(f for f in figures if f["at"] == "hero")
     slug = folder.name
-    markup = (f'<a class="post" href="{slug}/">\n        <div>\n'
+    markup = (f'<a class="post" href="blogs/{slug}/">\n        <div>\n'
               f'          <h2 class="post__title">{escape(card["title"])}</h2>\n'
               f'          <p class="post__dek">{escape(card["description"])}</p>\n'
               f'          <span class="post__cta">{escape(card["cta"].removesuffix("→").rstrip())} →</span>\n'
-              f'        </div>\n        <div class="post__art"><img src="{slug}/{hero["url"]}" '
+              f'        </div>\n        <div class="post__art"><img src="blogs/{slug}/{hero["url"]}" '
               f'alt="{escape(hero["alt"])}"></div>\n      </a>')
     home = ROOT / "index.html"
     target = folder / "index.html"
