@@ -10,9 +10,9 @@ mcp = FastMCP("blog-workflow")
 @mcp.tool()
 def start_blog_workflow(folder: str, intent: str = "prepare", no_stage: bool = True, original: str = "",
                         inputs: dict | None = None) -> str:
-    """Start a preparation, copy, visual proposal, or draft-polish run with optional manifest inputs."""
-    if intent not in {"prepare", "copy", "visuals", "polish"}:
-        raise ValueError("intent must be prepare, copy, visuals, or polish")
+    """Start a preparation, copy, visual proposal, LinkedIn, or draft-polish run with optional manifest inputs."""
+    if intent not in {"prepare", "copy", "visuals", "polish", "linkedin"}:
+        raise ValueError("intent must be prepare, copy, visuals, polish, or linkedin")
     class Args: pass
     args=Args(); args.folder=folder; args.intent=intent; args.no_stage=no_stage; args.trial=bool(original); args.original=original or None; args.inputs=inputs
     capture=StringIO()

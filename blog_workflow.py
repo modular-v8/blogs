@@ -21,6 +21,26 @@ def brief(draft, kind, excludes=()):
     style = json.loads((ROOT / "blog-style.json").read_text(encoding="utf-8-sig"))
     catalog = blog_context.load_catalog(blog_context.default_cache())
     return blog_context.make_brief(catalog, style, draft.read_text(encoding="utf-8-sig"), excluded, kind)
+def linkedin_post(folder, original):
+    draft = folder / "Draft.md"
+    excluded = {folder.name, blog_context.TRIAL.sub("", folder.name), original}
+    editorial = brief(draft, "copy", excluded)
+    evidence = json.loads((ROOT / "linkedin-context.json").read_text(encoding="utf-8"))
+    pairs = [pair for pair in evidence["pairs"] if pair["slug"] not in excluded]
+    ranked = [example["post"] for example in editorial["examples"]]
+    pairs.sort(key=lambda pair: ranked.index(pair["slug"]) if pair["slug"] in ranked else len(ranked))
+    result = workers.run_role("linkedin", {
+        "draft": draft.read_text(encoding="utf-8-sig"),
+        "editorial": editorial,
+        "pairs": pairs[:4],
+        "antipatterns": (ROOT / "antipatterns.md").read_text(encoding="utf-8-sig"),
+    })
+    post = result["post"].strip()
+    if not post:
+        raise ValueError("LinkedIn role returned an empty post.")
+    return post
+
+
 def card_from_config(folder):
     path = folder / "publish.json"
     if not path.exists(): return {}, {}
@@ -169,6 +189,9 @@ def report(record, card=None, proposals=None):
         print("Supplied images available for review: " + ", ".join(record["unused_assets"]))
     if record.get("failure"):
         print(f"Workflow blocked at {record['failure']['step']}: {record['failure']['reason']}")
+    if "linkedin" in steps:
+        print("LinkedIn draft:")
+        print(steps["linkedin"]["post"])
     if "polish" in steps:
         print("Proposed draft changes:")
         print(steps["polish"]["diff"] or "No wording changes proposed.")
@@ -266,6 +289,7 @@ def render_and_review(folder, record, markup=None):
     state.save(record)
 def workflow_inputs(folder):
     paths=[folder/"Draft.md",folder/"spec.md",folder/"publish.json",ROOT/"blog-style.json",ROOT/"index.template.html"]
+    paths.extend([ROOT / "linkedin-context.json", ROOT / "antipatterns.md"])
     paths.extend(workers.role_files())
     if (folder/"assets").is_dir(): paths.extend(p for p in (folder/"assets").iterdir() if p.is_file())
     return paths
@@ -327,6 +351,10 @@ def advance(folder, record):
             diff = unified_diff(original_text.splitlines(), result["draft"].splitlines(),
                                 "Draft.md", "Proposed draft", lineterm="")
             steps["polish"] = {"status": "success", "diff": "\n".join(diff)}
+        if intent in {"prepare", "linkedin"} and "linkedin" not in steps:
+            step = "linkedin"
+            steps["linkedin"] = {"status": "success", "post": linkedin_post(folder, original)}
+            state.save(record)
         step = "visual proposals"
         if intent in {"prepare", "visuals"} and proposals is None:
             proposals = get_visual(folder, record)
@@ -424,7 +452,7 @@ def resume(args):
     advance(folder, record)
 def main():
     parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest="command",required=True)
-    for intent in ("prepare", "copy", "visuals", "polish"):
+    for intent in ("prepare", "copy", "visuals", "polish", "linkedin"):
         command = sub.add_parser(intent)
         command.add_argument("folder")
         command.add_argument("--no-stage", action="store_true")

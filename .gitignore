@@ -11,6 +11,7 @@ blogs/*/assets/Post Image.png
 .claude/
 .env
 antipatterns.md
+linkedin-context.json
 index.template.html
 *-trial/
 

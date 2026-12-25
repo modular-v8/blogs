@@ -53,3 +53,5 @@ Use a `#` title, introductory paragraphs, and `##` section headings. Put one ref
 ```
 
 Each role's YAML file holds its model, reasoning effort, and instructions. The runner controls when each role is called. The workflow uses Python, Git, and the signed-in Codex CLI.
+
+Preparation also returns an editable LinkedIn draft in the run report. To generate only the post, run `python -B blog_workflow.py linkedin <slug> --no-stage` or start the desktop workflow with intent `linkedin`. Keep `antipatterns.md` and `linkedin-context.json` in the repository root as local, Git-ignored inputs. The worker uses them alongside the finalized draft and the copy brief from `blog_context.py`. Add published examples to the JSON file's `pairs` array with `slug`, `post_url`, `text`, and `adaptation` fields. The current article and its trial original are excluded. The saved run retains the text for review.

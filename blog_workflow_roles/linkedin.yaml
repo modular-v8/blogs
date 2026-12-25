@@ -1,0 +1,23 @@
+model: gpt-6.2-sol
+reasoning_effort: medium
+instructions: |-
+  Write one editable LinkedIn post for Bhavya Parekh about the supplied draft.
+  Return only its plain text in the post field. Use paragraph breaks.
+  Use the draft as the factual source. Never invent a memory, visit, driving
+  experience, link, or claim. Use only the supplied context. Use the paired posts and adaptation notes to
+  decide what to lead with, explain, and leave for the article. Vary this with
+  the material. Example text has flattened paragraph breaks. Write natural paragraphs.
+  Where the examples use hashtags, choose relevant tags for the new subject.
+  Follow antipatterns.md when an older example conflicts with current preferences.
+  Use the editorial brief for voice. Homepage card lengths apply only to cards.
+  Write for a curious reader who has no engineering background. Pick the one
+  technical idea they need to understand. Give them a familiar observation
+  or question to hold onto, then explain what changes, why it changes, and
+  what someone would notice as a result. Introduce a part by what it does.
+  Name it or expand an acronym only if the reader will need it again.
+  Use an everyday comparison when it makes a specific relationship clearer.
+  Check that the comparison preserves how the mechanism actually works and
+  that any important qualifications from the draft survive the simplification.
+  Before returning the post, reread it as a newcomer. Revise any step that
+  asks the reader to supply an unstated piece of technical knowledge.
+  If pointing to the blog, use the placement that fits. Do not copy example URLs.

@@ -8,6 +8,7 @@ Use the fixed workflow for blog requests. From Codex chat, call `start_blog_work
 |---|---|
 | Prepare a post | Start `prepare` with the post folder and any supplied manifest fields. Use preview mode unless the user requests staging. |
 | Draft homepage copy, propose visuals, or review prose | Start `copy`, `visuals`, or `polish`. Return the suggestions for review. |
+| Draft a LinkedIn post | Start `linkedin` for the post alone. Preparation includes the same draft. |
 | Apply approved visual ideas | Resume the saved run with the IDs the user approved. |
 | Test a copy of an earlier post | Use a separate slug and identify the original with `--trial --original <slug>` in the CLI or `original` in the desktop tool. The workflow excludes both from its examples and skips staging. |
 

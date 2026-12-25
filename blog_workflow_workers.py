@@ -45,6 +45,9 @@ def schema_for(role_id):
     if role_id=="implementer":
         props={"html":text,"summary":text}
         return {"type":"object","required":list(props),"properties":props,"additionalProperties":False}
+    if role_id == "linkedin":
+        return {"type": "object", "required": ["post"], "additionalProperties": False,
+                "properties": {"post": {"type": "string", "minLength": 1}}}
     if role_id=="polish":
         props={"draft":text}
         return {"type":"object","required":list(props),"properties":props,"additionalProperties":False}
