@@ -49,13 +49,13 @@ def image_sources(entry, filename):
     return list(dict.fromkeys(sources))
 
 
-def load_inputs(folder):
+def load_inputs(folder, *, article_only=False):
     config = json.loads((folder / "publish.json").read_text(encoding="utf-8-sig"))
     source_titles = config.get("source_titles", {})
     if not isinstance(source_titles, dict) or any(
             not isinstance(title, str) or not title.strip() for title in source_titles.values()):
         raise ValueError("Expected source_titles to map URLs to nonempty titles in publish.json.")
-    card = {k: required(config["card"], k) for k in ("title", "description", "cta")}
+    card = {} if article_only else {k: required(config["card"], k) for k in ("title", "description", "cta")}
     figures = []
     for entry in config["images"]:
         filename = required(entry, "file")
@@ -73,8 +73,9 @@ def load_inputs(folder):
         fig.update(url=quote(filename), caption=entry.get("caption", ""),
                    sources=image_sources(entry, path.name))
         figures.append(fig)
-    if sum(f["at"] == "hero" for f in figures) != 1:
-        raise ValueError("Choose exactly one hero image from the article images.")
+    heroes = sum(f["at"] == "hero" for f in figures)
+    if heroes > 1 or (not article_only and heroes == 0):
+        raise ValueError("Choose one hero image from the article images.")
     return config, card, figures
 
 
@@ -176,11 +177,27 @@ def article_assets(folder, article):
     return local
 
 
-def prepare(folder, *, no_stage=False, workflow_html=""):
+def prepare(folder, *, no_stage=False, workflow_html="", article_only=False):
     if folder.parent != ROOT / "blogs" or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", folder.name):
         raise ValueError("Choose a post folder under blogs/ with a lowercase URL slug.")
-    config, card, figures = load_inputs(folder)
+    article_only = article_only or bool(re.search(r"-trial(?:-\d+)?$", folder.name))
+    target = folder / "index.html"
+    if target.is_symlink():
+        raise ValueError("Expected a regular article output file.")
+    config, card, figures = load_inputs(folder, article_only=article_only)
     article, count = prepare_article(folder, config, figures, workflow_html)
+    errors = check_html(article)
+    if errors:
+        raise ValueError("\n".join(errors))
+    assets = article_assets(folder, article)
+    if article_only:
+        write_if_changed(target, article.encode())
+        print(f"Article: {target.as_uri()}\nBody: {count} words")
+        print("Rendered: Article only")
+        print("Structurally checked: Article HTML, local resources, and credit anchors")
+        print("Visually checked: Pending browser review (desktop and mobile)")
+        print("Staged: Skipped (article-only preview)")
+        return
     hero = next(f for f in figures if f["at"] == "hero")
     slug = folder.name
     markup = (f'<a class="post" href="blogs/{slug}/">\n        <div>\n'
@@ -190,8 +207,7 @@ def prepare(folder, *, no_stage=False, workflow_html=""):
               f'        </div>\n        <div class="post__art"><img src="blogs/{slug}/{hero["url"]}" '
               f'alt="{escape(hero["alt"])}"></div>\n      </a>')
     home = ROOT / "index.html"
-    target = folder / "index.html"
-    if home.is_symlink() or target.is_symlink():
+    if home.is_symlink():
         raise ValueError("Expected regular HTML output files.")
     working_home = home.read_bytes()
     def insert_card(raw):
@@ -200,10 +216,6 @@ def prepare(folder, *, no_stage=False, workflow_html=""):
         return update_home(text.replace("\r\n", "\n"), slug, markup).replace("\n", newline).encode()
 
     new_home = insert_card(working_home)
-    errors = check_html(article)
-    if errors:
-        raise ValueError("\n".join(errors))
-    assets = article_assets(folder, article)
     if no_stage:
         write_if_changed(target, article.encode())
         write_if_changed(home, new_home)
@@ -265,9 +277,11 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--no-stage", action="store_true",
                         help="Render and check both pages without accessing the Git index.")
+    parser.add_argument("--article-only", action="store_true",
+                        help="Render a local article preview without updating the homepage or staging.")
     args = parser.parse_args()
     try:
-        prepare(args.folder.resolve(), no_stage=args.no_stage)
+        prepare(args.folder.resolve(), no_stage=args.no_stage, article_only=args.article_only)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.exit(1, f"Could not prepare post: {exc}\n")
 

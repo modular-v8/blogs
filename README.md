@@ -17,14 +17,15 @@ Use a `#` title, introductory paragraphs, and `##` section headings. Put one ref
 | “Suggest images and animations for `my-new-post`.” | One still and one animation idea for each `##` section and each `###` subsection after the introduction, excluding Sources. |
 | “Polish the draft for `my-new-post`.” | A wording diff for you to review. |
 | “Approve P2 from run `<run-id>`.” | Codex resumes that run and applies the idea you selected. |
-| “Prepare a fresh trial of `<original-slug>`.” | A separate preview built from the trial draft and supplied assets, with fresh homepage copy unless you supply it. |
+| “Run a trial of `<original-slug>` and give me the full report.” | A fresh trial folder and one report with suggested homepage copy, visual ideas, and a LinkedIn draft. |
+| “Preview the article from trial `<run-id>`.” | A desktop and mobile review of the trial article. The homepage and Git index are untouched. You can also ask for this preview when you start the trial. |
 | “Prepare `my-new-post` for review and stage the changes.” | A review report with the scoped staged changes and proposed commit message, or the reason staging is blocked. |
 
 ## What happens behind the scenes
 
 1. **Read the post.** Codex uses the finished draft, any post spec, existing homepage wording, and the assets and credits you supplied. The workflow records rendering inputs in a local `publish.json`.
 2. **Draft missing copy and propose visuals.** Two writers independently draft homepage options, then an editor selects or refines one. Approved wording carries forward on routine reruns. The visual role proposes a still and an animation for each eligible section and subsection. The workflow uses a small set of relevant examples from earlier posts. The trial and its original are excluded from trial examples.
-3. **Render the preview.** The renderer builds the article and updates its homepage card. It keeps existing source labels, links image credits to the Sources list, and preserves protected custom content. Supplied and approved assets can appear in the baseline preview while new ideas await your approval. The report includes a run ID so Codex can resume it later.
+3. **Render when requested.** Normal preparation builds the article and updates its homepage card. A trial copies the original draft and assets to a new folder. It returns a report by default and renders only the article when you ask for a preview. The renderer keeps source labels, links image credits, and preserves protected custom content. The report includes a run ID so Codex can resume it later.
 4. **Check and report.** Codex checks the article structure, image paths, credit links, and homepage card, then checks the two pages at desktop and mobile widths. The report lists rendering, structural checks, visual checks, and staging separately, with any outstanding checks or blockers. You decide when to commit and push.
 
 ## Source code
@@ -36,8 +37,10 @@ Use a `#` title, introductory paragraphs, and `##` section headings. Put one ref
 ├── blog_workflow.py          Runs the workflow and reports results
 ├── blog_workflow_mcp.py      Optional chat entry point
 ├── blog_workflow_workers.py  Runs workers and validates their output
+├── blog_workflow_schemas/    JSON output contracts for worker roles
 ├── blog_workflow_state.py    Saves runs for approval and resume
 ├── blog_workflow_review.py   Browser checks and screenshots
+├── blog_trial.py              Fresh trial folders and image credit reuse
 ├── blog_workflow_roles/
 │   ├── writer_engineering.yaml  Homepage copy from an engineering detail
 │   ├── writer_author.yaml       Homepage copy from the draft's voice

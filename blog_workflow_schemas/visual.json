@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "required": [
+    "proposals"
+  ],
+  "properties": {
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "section",
+          "type",
+          "title",
+          "description",
+          "placement",
+          "purpose",
+          "preferred",
+          "states",
+          "controls",
+          "still_fallback",
+          "assets",
+          "references",
+          "precedent"
+        ],
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "Image",
+              "Animation"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "placement": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "preferred": {
+            "type": "string"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "still_fallback": {
+            "type": "string"
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "precedent": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

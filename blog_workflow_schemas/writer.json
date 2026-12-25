@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": [
+    "title",
+    "description",
+    "cta",
+    "evidence_id"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cta": {
+      "type": "string"
+    },
+    "evidence_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

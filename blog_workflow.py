@@ -1,5 +1,5 @@
 """Fixed-sequence blog workflow CLI for preparation, proposals, and review."""
-import argparse, json, re
+import argparse, json, re, sys
 from contextlib import redirect_stdout
 from difflib import unified_diff
 from io import StringIO
@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 import blog_workflow_state as state
 import blog_workflow_workers as workers
 import blog_context
+from blog_trial import create_trial
 from blog_workflow_review import review
 from md_to_blog import ROOT, MissingSourceTitles, blocks
 
@@ -61,7 +62,7 @@ def get_card(folder, record, force=False, excludes=(), persist=True):
     if force:
         known = {}
     known.update(record.get("inputs", {}).get("card", {}))
-    if len(known) == 3 and not force:
+    if len(known) == 3:
         record["steps"]["copy"] = {"status": "skipped", "reason": "All card fields already supplied", "result": known}
         return known
     draft = (folder / "Draft.md").read_text(encoding="utf-8-sig")
@@ -175,9 +176,11 @@ def report(record, card=None, proposals=None):
     rendered = steps.get("render", {})
     browser = steps.get("review", {})
     staged = steps.get("staging", {})
-    print(f"Rendered: {rendered.get('status', 'pending')}")
-    print(f"Structurally checked: {'passed' if rendered.get('status') == 'success' else 'pending'}")
-    print(f"Visually checked: {browser.get('status', 'pending')} {browser.get('reason', '')}")
+    report_only = record["intent"] == "trial" and not record.get("render_trial") and not record["approvals"]
+    default_review = "skipped" if report_only else "pending"
+    print(f"Rendered: {rendered.get('status', default_review)}")
+    print(f"Structurally checked: {'passed' if rendered.get('status') == 'success' else default_review}")
+    print(f"Visually checked: {browser.get('status', default_review)} {browser.get('reason', '')}")
     for check in browser.get("checks", []):
         print(f"  {check['page']} {check['width']} px: {check.get('loaded', 0)}/{check.get('images', 0)} images. Evidence: {check['evidence']}")
     print(f"Staged: {staged.get('status', 'skipped' if record['mode']=='preview' else 'pending')} {staged.get('reason', '')}")
@@ -189,6 +192,8 @@ def report(record, card=None, proposals=None):
         print("Supplied images available for review: " + ", ".join(record["unused_assets"]))
     if record.get("failure"):
         print(f"Workflow blocked at {record['failure']['step']}: {record['failure']['reason']}")
+    for step, reason in record.get("trial_failures", {}).items():
+        print(f"Trial step blocked ({step}): {reason}")
     if "linkedin" in steps:
         print("LinkedIn draft:")
         print(steps["linkedin"]["post"])
@@ -237,17 +242,19 @@ def checked_title(url):
 
 def render_and_review(folder, record, markup=None):
     import prepare_blog
+    article_only = bool(record.get("article_only") or record.get("original") or
+                        blog_context.TRIAL.search(folder.name))
 
     def render(no_stage):
         output = StringIO()
         options = {} if markup is None else {"workflow_html": markup}
         with redirect_stdout(output):
-            prepare_blog.prepare(folder, no_stage=no_stage, **options)
+            prepare_blog.prepare(folder, no_stage=no_stage, article_only=article_only, **options)
         return "\n".join(line for line in output.getvalue().splitlines() if not line.startswith(
             ("Rendered:", "Structurally checked:", "Visually checked:", "Staged:")))
 
     config, _ = card_from_config(folder)
-    if not any(image.get("at") == "hero" for image in config.get("images", [])
+    if not article_only and not any(image.get("at") == "hero" for image in config.get("images", [])
                if Path(image.get("file", "")).name.casefold() != "post image.png"):
         candidates = sorted(p.name for p in (folder / "assets").glob("*") if p.is_file()
                             and p.name.casefold() != "post image.png")
@@ -269,11 +276,14 @@ def render_and_review(folder, record, markup=None):
                                       if p.is_file() and p.name.casefold() != "post image.png"
                                       and p.suffix.casefold() in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".svg"}
                                       and f"assets/{p.name}" not in chosen)
-    paths = [ROOT / "index.html", folder / "index.html", *workflow_inputs(folder)]
+    paths = [folder / "index.html", *workflow_inputs(folder)]
+    if not article_only:
+        paths.append(ROOT / "index.html")
     rendered_fingerprint = state.fingerprint(paths)
-    browser = review(ROOT, folder.name, state.state_root() / "evidence" / record["id"])
+    browser = review(ROOT, folder.name, state.state_root() / "evidence" / record["id"],
+                     article_only=article_only)
     record["steps"]["review"] = browser
-    if record["mode"] == "preview":
+    if record["mode"] == "preview" or article_only:
         record["steps"]["staging"] = {"status": "skipped"}
     elif browser["status"] in {"blocked", "failed"}:
         record["steps"]["staging"] = {"status": "pending", "reason": "Browser checks need attention."}
@@ -297,12 +307,20 @@ def start(args):
     supplied = Path(args.folder)
     folder = ((ROOT / "blogs" / supplied) if len(supplied.parts) == 1 else (ROOT / supplied)).resolve()
     if folder.parent!=ROOT/"blogs" or not (folder/"Draft.md").is_file(): raise ValueError("Post folder must contain Draft.md directly under blogs/.")
-    mode="preview" if args.no_stage or args.trial else "normal"
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", folder.name):
+        raise ValueError("Choose a post folder with a lowercase URL slug.")
+    original = args.original
+    requested_preview = getattr(args, "article_only", False)
+    if args.intent == "trial" and original:
+        raise ValueError("Pass the original post as the folder for the trial action.")
+    article_only = bool(requested_preview or original or args.intent == "trial" or blog_context.TRIAL.search(folder.name))
+    mode = "preview" if args.no_stage or article_only else "normal"
     if args.trial and not args.original: raise ValueError("--trial requires --original SLUG.")
-    if args.trial and folder.name==args.original: raise ValueError("A trial must use a separate slug.")
+    if original and folder.name == original:
+        raise ValueError("A trial must use a separate slug.")
     inputs = getattr(args, "inputs", None)
-    if inputs and args.intent not in {"prepare", "copy"}:
-        raise ValueError("Manifest inputs require a preparation or copy request.")
+    if inputs and args.intent not in {"prepare", "copy", "trial"}:
+        raise ValueError("Manifest inputs require a preparation, copy, or trial request.")
     if inputs and (not isinstance(inputs, dict) or set(inputs) - {"card", "article_title", "images", "source_titles"}):
         raise ValueError("Manifest inputs accept card, article_title, images, and source_titles.")
     if inputs and any(not isinstance(inputs[key], expected) for key, expected in
@@ -312,16 +330,72 @@ def start(args):
     if inputs and any(key not in CARD or not isinstance(value, str) or not value.strip()
                       for key, value in inputs.get("card", {}).items()):
         raise ValueError("Card inputs must be nonempty title, description, or cta text.")
+    if args.intent == "trial":
+        original = folder.name
+        folder = create_trial(folder)
     files=workflow_inputs(folder)
-    record=state.new_record(folder.name,args.intent,mode,state.fingerprint(files)); record["original"]=args.original
+    record=state.new_record(folder.name,args.intent,mode,state.fingerprint(files)); record["original"]=original
     record["inputs"] = inputs or {}
+    record["article_only"] = article_only
+    record["render_trial"] = requested_preview and args.intent == "trial"
     state.save(record)
     advance(folder, record)
+
+
+def merge_manifest(folder, inputs):
+    config, _ = card_from_config(folder)
+    config.update({key: value for key, value in inputs.items() if key not in {"card", "source_titles"}})
+    for key in ("card", "source_titles"):
+        if key in inputs:
+            config.setdefault(key, {}).update(inputs[key])
+    config.setdefault("images", [])
+    save_config(folder, config)
+
+
+def advance_trial(folder, record):
+    steps = record["steps"]
+    original = record.get("original")
+    failures = {}
+
+    def attempt(name, action):
+        try:
+            action()
+        except (OSError, ValueError, RuntimeError, TypeError, KeyError) as error:
+            failures[name] = str(error)
+
+    if "copy" not in steps:
+        attempt("copy", lambda: get_card(folder, record, force=True, excludes=[original] if original else (),
+                                         persist=False))
+    if "visual" not in steps:
+        attempt("visual proposals", lambda: get_visual(folder, record))
+    if "linkedin" not in steps:
+        def draft_linkedin():
+            steps["linkedin"] = {"status": "success", "post": linkedin_post(folder, original)}
+        attempt("linkedin", draft_linkedin)
+    if record["render_trial"] or record["approvals"]:
+        def render_trial():
+            if "trial_manifest" not in steps:
+                merge_manifest(folder, record["inputs"])
+                steps["trial_manifest"] = {"status": "success"}
+                record["fingerprint"] = state.fingerprint(workflow_inputs(folder))
+                state.save(record)
+            proposals = steps.get("visual", {}).get("result", [])
+            markup = implement_approved(folder, record, proposals, record["approvals"]) if record["approvals"] else None
+            render_and_review(folder, record, markup)
+        attempt("render and review", render_trial)
+    record["trial_failures"] = failures
+    record["status"] = "blocked" if failures else "ready"
+    record["fingerprint"] = state.fingerprint(workflow_inputs(folder))
+    state.save(record)
+    report(record, steps.get("copy", {}).get("result"), steps.get("visual", {}).get("result"))
 
 
 def advance(folder, record):
     """Resume unfinished steps and retain a report even when a step fails."""
     intent = record["intent"]
+    if intent == "trial":
+        advance_trial(folder, record)
+        return
     original = record.get("original")
     steps = record["steps"]
     card = steps.get("copy", {}).get("result")
@@ -331,13 +405,8 @@ def advance(folder, record):
     try:
         if intent in {"prepare", "copy"} and card is None:
             inputs = record.get("inputs", {})
-            if inputs and intent == "prepare":
-                config, _ = card_from_config(folder)
-                config.update({key: value for key, value in inputs.items() if key not in {"card", "source_titles"}})
-                for key in ("card", "source_titles"):
-                    if key in inputs:
-                        config.setdefault(key, {}).update(inputs[key])
-                save_config(folder, config)
+            if intent == "prepare" and (inputs or record.get("article_only")):
+                merge_manifest(folder, inputs)
             card = get_card(folder, record, force=bool(original), excludes=[original] if original else [],
                             persist=intent == "prepare")
         if intent == "polish" and "polish" not in steps:
@@ -448,19 +517,35 @@ def resume(args):
     known={f"P{i}":p for i,p in enumerate(proposals,1)}
     unknown=set(args.approve)-set(known)
     if unknown: raise ValueError("Unknown proposal IDs: "+", ".join(sorted(unknown)))
+    if getattr(args, "article_only", False):
+        if record["intent"] != "trial":
+            raise ValueError("Use article-only resume with a saved trial report.")
+        record["render_trial"] = True
     record["approvals"]=sorted(set(record.get("approvals",[]))|set(args.approve)); state.save(record)
     advance(folder, record)
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest="command",required=True)
-    for intent in ("prepare", "copy", "visuals", "polish", "linkedin"):
+    for intent in ("prepare", "copy", "visuals", "polish", "linkedin", "trial"):
         command = sub.add_parser(intent)
         command.add_argument("folder")
-        command.add_argument("--no-stage", action="store_true")
-        command.add_argument("--trial", action="store_true")
-        command.add_argument("--original")
+        if intent == "trial":
+            command.set_defaults(no_stage=True, trial=False, original=None)
+        else:
+            command.add_argument("--no-stage", action="store_true")
+            command.add_argument("--trial", action="store_true")
+            command.add_argument("--original")
         command.add_argument("--inputs", type=json.loads)
+        if intent in {"prepare", "trial"}:
+            command.add_argument("--article-only", action="store_true",
+                                 help="Render and review only the article. Trial otherwise returns a report.")
         command.set_defaults(func=start, intent=intent)
-    p=sub.add_parser("resume"); p.add_argument("run_id"); p.add_argument("--approve",action="append",default=[]); p.set_defaults(func=resume)
+    p=sub.add_parser("resume"); p.add_argument("run_id"); p.add_argument("--approve",action="append",default=[])
+    p.add_argument("--article-only", action="store_true", help="Render the article from a saved trial report.")
+    p.set_defaults(func=resume)
     args=parser.parse_args()
     try:
         with state.locked():

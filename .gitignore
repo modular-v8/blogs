@@ -14,6 +14,7 @@ antipatterns.md
 linkedin-context.json
 index.template.html
 *-trial/
+*-trial-[0-9]*/
 
 # Tooling
 __pycache__/

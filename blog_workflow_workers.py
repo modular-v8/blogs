@@ -1,8 +1,9 @@
 """Codex CLI worker adapter with role-configured prompts and strict JSON output."""
-import json, shutil, subprocess, tempfile
+import json, shutil, subprocess
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ROLES = ROOT / "blog_workflow_roles"
+SCHEMAS = ROOT / "blog_workflow_schemas"
 
 
 def role_files():
@@ -34,26 +35,13 @@ def settings():
     return roles
 
 
+def schema_path(role_id):
+    name = "writer" if role_id in {"writer_engineering", "writer_author"} else role_id
+    return SCHEMAS / f"{name}.json"
+
+
 def schema_for(role_id):
-    text={"type":"string"}
-    card_props={"title":text,"description":text,"cta":text,"evidence_id":text}
-    if role_id in ("writer_engineering","writer_author"):
-        return {"type":"object","required":list(card_props),"properties":card_props,"additionalProperties":False}
-    if role_id=="editor":
-        props={**card_props,"pattern":text}
-        return {"type":"object","required":list(props),"properties":props,"additionalProperties":False}
-    if role_id=="implementer":
-        props={"html":text,"summary":text}
-        return {"type":"object","required":list(props),"properties":props,"additionalProperties":False}
-    if role_id == "linkedin":
-        return {"type": "object", "required": ["post"], "additionalProperties": False,
-                "properties": {"post": {"type": "string", "minLength": 1}}}
-    if role_id=="polish":
-        props={"draft":text}
-        return {"type":"object","required":list(props),"properties":props,"additionalProperties":False}
-    proposal_props={"section":text,"type":{"enum":["Image","Animation"]},"title":text,"description":text,"placement":text,"purpose":text,"preferred":text,"states":{"type":"array","items":text},"controls":{"type":"array","items":text},"still_fallback":text,"assets":{"type":"array","items":text},"references":{"type":"array","items":text},"precedent":text}
-    proposal={"type":"object","required":list(proposal_props),"properties":proposal_props,"additionalProperties":False}
-    return {"type":"object","required":["proposals"],"properties":{"proposals":{"type":"array","items":proposal}},"additionalProperties":False}
+    return json.loads(schema_path(role_id).read_text(encoding="utf-8"))
 def validate(value, schema, where="result"):
     if schema.get("type")=="object":
         if not isinstance(value,dict): raise ValueError(f"{where} must be an object.")
@@ -78,21 +66,21 @@ def run_role(role_id, payload):
     role=roles[role_id]
     prompt=role["instructions"]
     request=prompt+"\n\nReturn only JSON matching the response schema. Input follows:\n"+json.dumps(payload,ensure_ascii=False)
-    schema=schema_for(role_id)
-    with tempfile.TemporaryDirectory(prefix="blog-worker-") as temp:
-        schema_file=Path(temp)/"schema.json"; result_file=Path(temp)/"result.json"
-        schema_file.write_text(json.dumps(schema),encoding="utf-8")
-        command=[exe,"exec","--ephemeral","--sandbox","read-only","--model",role["model"],"--output-schema",str(schema_file),"--output-last-message",str(result_file),"-"]
-        effort=role.get("reasoning_effort")
-        if effort: command[2:2]=["-c",f'model_reasoning_effort="{effort}"']
-        try:
-            result = subprocess.run(command, input=request, encoding="utf-8", errors="replace",
-                                    capture_output=True, cwd=ROOT, timeout=300)
-        except subprocess.TimeoutExpired as exc: raise RuntimeError(f"Worker {role_id} timed out after 300 seconds.") from exc
-        if result.returncode:
-            raise RuntimeError(f"Worker {role_id} failed ({result.returncode}): "
-                               f"{result.stderr.strip() or result.stdout.strip()}")
-        output=result_file.read_text(encoding="utf-8-sig").strip() if result_file.exists() else result.stdout.strip()
+    schema = schema_for(role_id)
+    command = [exe, "exec", "--ephemeral", "--sandbox", "read-only", "--model", role["model"],
+               "--output-schema", str(schema_path(role_id)), "-"]
+    effort = role.get("reasoning_effort")
+    if effort:
+        command[2:2] = ["-c", f'model_reasoning_effort="{effort}"']
+    try:
+        result = subprocess.run(command, input=request, encoding="utf-8", errors="replace",
+                                capture_output=True, cwd=ROOT, timeout=300)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"Worker {role_id} timed out after 300 seconds.") from exc
+    if result.returncode:
+        raise RuntimeError(f"Worker {role_id} failed ({result.returncode}): "
+                           f"{result.stderr.strip() or result.stdout.strip()}")
+    output = result.stdout.strip().removeprefix("\ufeff")
     try: data=json.loads(output)
     except ValueError as exc: raise ValueError(f"Worker {role_id} returned invalid JSON: {exc}") from exc
     validate(data,schema,f"Worker {role_id} output")

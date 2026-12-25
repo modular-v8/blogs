@@ -192,7 +192,7 @@ def check_page(call, session, url, width, slug, article, output):
     return result
 
 
-def review(root, slug, output_dir):
+def review(root, slug, output_dir, *, article_only=False):
     """Report browser checks with evidence and preserve a distinct manual-review status."""
     output = Path(output_dir)
     try:
@@ -206,8 +206,9 @@ def review(root, slug, output_dir):
                     with devtools(executable, output) as call:
                         target = call("Target.createTarget", {"url": "about:blank"})["targetId"]
                         session = call("Target.attachToTarget", {"targetId": target, "flatten": True})["sessionId"]
+                        pages = ("article",) if article_only else ("homepage", "article")
                         for width in (390, 1440):
-                            for page in ("homepage", "article"):
+                            for page in pages:
                                 article = page == "article"
                                 checks.append(check_page(call, session, base + ("blogs/" + slug + "/" if article else ""),
                                                          width, slug, article, output / f"{page}-{width}.png"))
@@ -244,7 +245,7 @@ def main():
     output = (args.output or state_root() / "evidence" / slug).resolve()
     if output.is_relative_to(root):
         parser.error("Keep review screenshots outside the repository.")
-    result = review(root, slug, output)
+    result = review(root, slug, output, article_only=bool(re.search(r"-trial(?:-\d+)?$", slug)))
     print(json.dumps(result, indent=2))
     return int(result["status"] in {"blocked", "failed"})
 
