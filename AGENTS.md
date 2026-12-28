@@ -9,8 +9,9 @@ Use the fixed workflow for blog requests. From Codex chat, call `start_blog_work
 | Prepare a post | Start `prepare` with the post folder and any supplied manifest fields. Use preview mode unless the user requests staging. |
 | Draft homepage copy, propose visuals, or review prose | Start `copy`, `visuals`, or `polish`. Return the suggestions for review. |
 | Draft a LinkedIn post | Start `linkedin` for the post alone. Preparation includes the same draft. |
+| Draft an Instagram caption | Start `instagram` for the caption alone. Preparation includes the same caption. |
 | Apply approved visual ideas | Resume the saved run with the IDs the user approved. |
-| Get a full trial report | Start `trial` with the original post as the folder. The workflow creates a fresh trial and returns homepage copy, visual ideas, and LinkedIn copy in one report. It reports blockers alongside completed results. |
+| Get a full trial report | Start `trial` with the original post as the folder. The workflow creates a fresh trial and returns homepage copy, visual ideas, LinkedIn copy, and an Instagram caption in one report. It reports blockers alongside completed results. |
 | Preview a trial article | Start `trial` or resume a saved trial with `article_only=true` in the desktop tool or `--article-only` in the CLI. This renders and checks the trial article at desktop and mobile widths. All trials leave the homepage and Git index untouched. |
 
 Worker roles, models, and reasoning settings live in `blog_workflow_roles/*.yaml`. The runner builds the editorial brief, dispatches workers, and validates their handoffs. Update `blog-style.json` when the user approves a reusable preference or animation precedent.

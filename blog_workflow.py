@@ -1,7 +1,6 @@
 """Fixed-sequence blog workflow CLI for preparation, proposals, and review."""
 import argparse, json, re, sys
 from contextlib import redirect_stdout
-from difflib import unified_diff
 from io import StringIO
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -40,6 +39,20 @@ def linkedin_post(folder, original):
     if not post:
         raise ValueError("LinkedIn role returned an empty post.")
     return post
+
+
+def instagram_caption(folder, original):
+    draft = folder / "Draft.md"
+    excluded = {folder.name, blog_context.TRIAL.sub("", folder.name), original}
+    result = workers.run_role("instagram", {
+        "draft": draft.read_text(encoding="utf-8-sig"),
+        "editorial": brief(draft, "copy", excluded),
+        "antipatterns": (ROOT / "antipatterns.md").read_text(encoding="utf-8-sig"),
+    })
+    caption = result["caption"].strip()
+    if not caption:
+        raise ValueError("Instagram role returned an empty caption.")
+    return caption
 
 
 def card_from_config(folder):
@@ -197,9 +210,16 @@ def report(record, card=None, proposals=None):
     if "linkedin" in steps:
         print("LinkedIn draft:")
         print(steps["linkedin"]["post"])
+    if "instagram" in steps:
+        print("Instagram caption:")
+        print(steps["instagram"]["caption"])
     if "polish" in steps:
-        print("Proposed draft changes:")
-        print(steps["polish"]["diff"] or "No wording changes proposed.")
+        polish = steps["polish"]
+        if "draft_path" in polish:
+            print(f"Proposed draft for review: {polish['draft_path']}")
+        else:
+            print("Proposed draft changes:")
+            print(polish.get("diff") or "No wording changes proposed.")
 
 
 class SourceTitle(HTMLParser):
@@ -372,6 +392,10 @@ def advance_trial(folder, record):
         def draft_linkedin():
             steps["linkedin"] = {"status": "success", "post": linkedin_post(folder, original)}
         attempt("linkedin", draft_linkedin)
+    if "instagram" not in steps:
+        def draft_instagram():
+            steps["instagram"] = {"status": "success", "caption": instagram_caption(folder, original)}
+        attempt("instagram", draft_instagram)
     if record["render_trial"] or record["approvals"]:
         def render_trial():
             if "trial_manifest" not in steps:
@@ -411,18 +435,25 @@ def advance(folder, record):
                             persist=intent == "prepare")
         if intent == "polish" and "polish" not in steps:
             step = "polish"
+            changed_path = folder / "Draft_changed.md"
+            if changed_path.exists():
+                raise ValueError(f"{changed_path} already exists; move or rename it before starting another polish run.")
             original_text = (folder / "Draft.md").read_text(encoding="utf-8-sig")
             spec = folder / "spec.md"
             result = workers.run_role("polish", {"draft": original_text,
                                                 "post_spec": spec.read_text(encoding="utf-8-sig") if spec.is_file() else ""})
             if not result["draft"].strip():
                 raise ValueError("Polish role returned an empty draft.")
-            diff = unified_diff(original_text.splitlines(), result["draft"].splitlines(),
-                                "Draft.md", "Proposed draft", lineterm="")
-            steps["polish"] = {"status": "success", "diff": "\n".join(diff)}
+            with changed_path.open("x", encoding="utf-8", newline="") as output:
+                output.write(result["draft"])
+            steps["polish"] = {"status": "success", "draft_path": str(changed_path)}
         if intent in {"prepare", "linkedin"} and "linkedin" not in steps:
             step = "linkedin"
             steps["linkedin"] = {"status": "success", "post": linkedin_post(folder, original)}
+            state.save(record)
+        if intent in {"prepare", "instagram"} and "instagram" not in steps:
+            step = "instagram"
+            steps["instagram"] = {"status": "success", "caption": instagram_caption(folder, original)}
             state.save(record)
         step = "visual proposals"
         if intent in {"prepare", "visuals"} and proposals is None:
@@ -529,7 +560,7 @@ def main():
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser=argparse.ArgumentParser(description=__doc__); sub=parser.add_subparsers(dest="command",required=True)
-    for intent in ("prepare", "copy", "visuals", "polish", "linkedin", "trial"):
+    for intent in ("prepare", "copy", "visuals", "polish", "linkedin", "instagram", "trial"):
         command = sub.add_parser(intent)
         command.add_argument("folder")
         if intent == "trial":

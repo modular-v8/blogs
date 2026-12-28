@@ -11,7 +11,7 @@ mcp = FastMCP("blog-workflow")
 def start_blog_workflow(folder: str, intent: str = "prepare", no_stage: bool = True, original: str = "",
                         inputs: dict | None = None, article_only: bool = False) -> str:
     """Start a blog workflow. For trial, pass the original as folder, and set article_only to render a preview."""
-    if intent not in {"prepare", "copy", "visuals", "polish", "linkedin", "trial"}:
+    if intent not in {"prepare", "copy", "visuals", "polish", "linkedin", "instagram", "trial"}:
         raise ValueError("Unknown blog workflow intent.")
     class Args: pass
     args=Args(); args.folder=folder; args.intent=intent; args.no_stage=no_stage; args.trial=bool(original); args.original=original or None; args.inputs=inputs; args.article_only=article_only

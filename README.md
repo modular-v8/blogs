@@ -15,9 +15,10 @@ Use a `#` title, introductory paragraphs, and `##` section headings. Put one ref
 | “Prepare `my-new-post` for review.” | An article preview, homepage card, and review report. Staging is skipped by default. |
 | “Draft the homepage card for `my-new-post`.” | Just the headline, description, and link text in chat. |
 | “Suggest images and animations for `my-new-post`.” | One still and one animation idea for each `##` section and each `###` subsection after the introduction, excluding Sources. |
-| “Polish the draft for `my-new-post`.” | A wording diff for you to review. |
+| “Polish the draft for `my-new-post`.” | A `Draft_changed.md` file for you to review alongside the original. |
 | “Approve P2 from run `<run-id>`.” | Codex resumes that run and applies the idea you selected. |
-| “Run a trial of `<original-slug>` and give me the full report.” | A fresh trial folder and one report with suggested homepage copy, visual ideas, and a LinkedIn draft. |
+| “Run a trial of `<original-slug>` and give me the full report.” | A fresh trial folder and one report with suggested homepage copy, visual ideas, a LinkedIn draft, and an Instagram caption. |
+| “Draft an Instagram caption for `my-new-post`.” | An editable caption based on the finalized draft and the published @_carsome_ blog companion posts. |
 | “Preview the article from trial `<run-id>`.” | A desktop and mobile review of the trial article. The homepage and Git index are untouched. You can also ask for this preview when you start the trial. |
 | “Prepare `my-new-post` for review and stage the changes.” | A review report with the scoped staged changes and proposed commit message, or the reason staging is blocked. |
 

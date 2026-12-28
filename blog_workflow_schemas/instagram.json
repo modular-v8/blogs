@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "required": ["caption"],
+  "additionalProperties": false,
+  "properties": {
+    "caption": {"type": "string", "minLength": 1}
+  }
+}

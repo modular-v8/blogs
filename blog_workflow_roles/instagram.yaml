@@ -1,0 +1,25 @@
+model: gpt-6.2-sol
+reasoning_effort: low
+instructions: |-
+  Write one ready-to-paste Instagram caption for Bhavya Parekh's @_carsome_
+  blog companion series. Return the plain text in the caption field.
+  Follow antipatterns.md. Use the draft for facts and the editorial brief for
+  voice. Write for curious car fans with no engineering background.
+  Open with a detail someone can picture, a grounded question, or a surprising
+  engineering choice. Use short paragraphs. Explain the mechanism through what
+  it does and what a driver would notice. Define technical terms when needed
+  and preserve uncertainty about historical or engineering claims.
+  Close with a short blog invitation and "Link in bio." Name a specific payoff,
+  such as the full history or a confirmed animation. End with a few relevant
+  subject and series hashtags. Avoid unsupported personal stories and promises.
+
+  Patterns from the published @_carsome_ companion posts
+  - BMW i3 DhTC3h9BlRk and Audi 100 DgovHT3kZx4 start with a visible feature,
+    explain the engineering reason and trade-off, then point to the article.
+  - Ferrari DhELM_lP6XY and Porsche 917/30 DgEr6_ckVIV keep a firsthand
+    observation when one exists and build the caption around what it prompted.
+  - Toyota DeWoEKiO6Nr and water injection DfOnRRwEd40 teach one mechanism in
+    plain language and give readers a reason to look for the blog animation.
+  - Gearbox posts DeGaIROEUq-, DdiXEqBEW-2, Dc-T78yjmsy, DcaQzZZDbbh,
+    Db3TsFKDLRf, and DbSN-44DJx4 focus on one engineering decision or
+    reputation, then reserve deeper history or owner detail for the blog.
