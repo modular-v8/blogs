@@ -1,0 +1,511 @@
+<!-- prepared-blog 30bc93a630865bc4493c019f28605b750233712fbe047cba5fe83d6dfa170e2c -->
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Replace the title, description and article content when creating a blog. -->
+  <title>Lexus LFA&#x27;s Noise | Blogs by Bhavya Parekh</title>
+  <meta name="description" content="The Lexus LFA came out in 2010 and quickly claimed the title of the &quot;best-sounding&quot; car the planet has ever seen, with seemingly unanimous agreement.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lexus LFA&#x27;s Noise">
+  <meta property="og:description" content="The Lexus LFA came out in 2010 and quickly claimed the title of the &quot;best-sounding&quot; car the planet has ever seen, with seemingly unanimous agreement.">
+  <!-- Add a canonical link and social image for the finished article. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/reading-time.css">
+  <link rel="stylesheet" href="../../assets/blog-animation.css">
+  <script src="../../assets/reading-time.js" defer></script>
+  <script src="../../assets/analytics.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #F2F2F2;
+      --secondary: #8C8C8C;
+      --accent: #E10600;
+      --neutral: #0B0B0B;
+      --surface: #151515;
+      --line: #2A2A2A;
+      --display: "Oswald", "Arial Narrow", Impact, system-ui, sans-serif;
+      --body: "Inter", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--neutral); color: var(--primary); font: 400 .95rem/1.5 var(--body); }
+    a { color: inherit; text-underline-offset: .2em; overflow-wrap: anywhere; }
+    a:hover { text-decoration-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+    .wrap { width: min(100%, 1280px); margin-inline: auto; padding-inline: clamp(20px, 5vw, 64px); }
+    .label { color: var(--secondary); font: 500 .78rem/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; }
+    .masthead { border-bottom: 1px solid var(--line); padding-block: clamp(40px, 7vw, 80px) clamp(32px, 6vw, 64px); }
+    .masthead__kicker { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+    .masthead__kicker::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .home { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+    .home::before { content: ""; width: clamp(24px, 5vw, 56px); height: 3px; background: var(--accent); }
+    .home:hover, .home:focus-visible { color: var(--primary); text-decoration: underline var(--accent); }
+    .masthead .reading-time { margin: 0 0 16px; }
+    .reading-time__duration { color: var(--accent); }
+    h1, h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: .02em; }
+    h2 { margin: 0 0 16px; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.12; }
+    p { margin: 0; }
+    .publish-date { margin: 16px 0 32px; }
+    .prose { font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.55; min-width: 0; }
+    .prose > p + p { margin-top: 16px; }
+    #lfa-visual-intake, #lfa-visual-cabin { width: min(100%, 30rem); }
+    .article-pair__copy > p + p { margin-top: 16px; }
+    .lfa-visual-placement.blog-animation {
+      width: min(100%, 30rem);
+      margin: clamp(20px, 4vw, 32px) auto;
+      padding: clamp(8px, 2vw, 14px);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--primary);
+      font: 400 .95rem/1.5 var(--body);
+      --diagram-ink: var(--primary);
+      --diagram-muted: var(--secondary);
+      --diagram-surface: var(--neutral);
+      --diagram-accent: var(--accent);
+      --diagram-part: #575757;
+      --diagram-highlight: #c6c6c6;
+    }
+    .article-visuals { display: none; }
+    @media (min-width: 901px) {
+      .article-scroll.has-sticky-visuals {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) min(40vw, 55%);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: start;
+      }
+      .article-visuals {
+        position: sticky;
+        top: 10svh;
+        min-width: 0;
+        height: 80svh;
+        display: grid;
+        align-items: center;
+        overflow: auto;
+      }
+      .article-visual-group { display: grid; gap: clamp(8px, 1.5vh, 16px); }
+      .article-visual-group[hidden] { display: none; }
+      .article-visual-group > .blog-animation { width: 100%; margin: 0; }
+      .article-visuals .blog-animation > figure > svg {
+        max-height: 29svh;
+      }
+      .article-visuals #lfa-visual-intake img {
+        width: 100%;
+        max-height: 29svh;
+        object-fit: contain;
+      }
+      .article-visuals #lfa-visual-muffler .muffler-photo {
+        width: min(100%, 29svh * 359 / 340);
+        margin-inline: auto;
+      }
+    }
+    .feature { display: grid; align-items: center; gap: 16px; }
+    .section { padding-block: clamp(32px, 6vw, 64px); border-bottom: 1px solid var(--line); }
+    figure { margin: 0; min-width: 0; }
+    .frame { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .frame > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .placeholder { padding: 24px; text-align: center; }
+    .figure__src { margin-top: 8px; }
+    .figure__src a, footer a { color: var(--accent); }
+    footer a.linkedin { color: var(--accent); text-decoration: underline; }
+    .sources { border-bottom: 0; }
+    .sources ol { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: source; }
+    .sources li { position: relative; counter-increment: source; padding: 16px 0 16px 42px; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.6; }
+    .sources li::before { content: counter(source, decimal-leading-zero); position: absolute; top: 16px; left: 0; font: .78rem/1.6 var(--display); letter-spacing: .12em; color: var(--accent); }
+    .sources a { color: var(--primary); font-weight: 600; text-decoration-color: rgba(225, 6, 0, .35); }
+    .sources a:hover { color: var(--accent); }
+    footer { border-top: 1px solid var(--line); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 32px; }
+    @media (min-width: 850px) { .feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; } }
+    @media (min-width: 900px) { .sources ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead__kicker"><a class="label home" href="../../">Blogs by Bhavya Parekh</a></div>
+      <!-- The shared script calculates the estimate from the finished article. -->
+      <p class="reading-time label" data-reading-time-estimate title="Estimated reading time at 200 words per minute"><span class="reading-time__duration">6 min</span> read</p>
+      <h1>Lexus LFA&#x27;s Noise</h1>
+      <p class="publish-date label" data-reading-time-exclude><time datetime="2026-12-29"><span class="reading-time__duration">December 29th</span>, 2026</time></p>
+      <div class="feature">
+        <div class="prose">
+          <p>The Lexus LFA came out in 2010 and quickly claimed the title of the "best-sounding" car the planet has ever seen, with seemingly unanimous agreement.</p>
+<p>It arrived in a golden era of supercars like the Porsche Carrera GT and supercar killers like the BMW E60 M5/E63 and E64 M6. People still give the LFA that title today (just type "best sounding car" into Google and I'm pretty sure the Lexus LFA will be among the first few results).</p>
+<p>I'm comparing the Carrera GT and BMW M5/M6 with the LFA because they all share the same engine configuration, a naturally aspirated V10 with a healthy displacement of around 5 litres.</p>
+<p>I recently watched a drag race between the LFA and the Carrera GT on Carwow. To my ears, both cars sound equally fantastic. But it's still an almost involuntary response to say that the LFA sounds the best.</p>
+<p>So why this bias?</p>
+<p>What makes the LFA’s engine sound so brilliant that it still overshadows almost everything else about the car, along with the equally competent engine notes of its era?</p>
+        </div>
+        <figure><div class="frame"><img src="assets/fig-00-hero.png" alt="A red Lexus LFA with the words Sounds like a human?"></div><figcaption class="figure__src label" data-reading-time-exclude> Image source: <a href="#source-12">[12]</a></figcaption></figure>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section"><h2>Pathways to a perfect sound</h2><div class="prose"><p>Toyota and Lexus looked at how we hear two or more musical tones played together, and what makes the result sound smooth or rough. An engine has many moving parts, so it produces dozens of different notes at once.</p>
+<p>Their research found that people prefer a smooth sound at low engine speeds, but that smoothness quickly becomes boring as the engine revs higher. A rougher soundtrack keeps us excited as the RPMs climb.</p>
+<p>They nailed that balance of roughness and smoothness by tweaking different parts of the engine.</p>
+<p>Let’s look at three systems that shape the sound. There’s the engine itself, the intake that brings air in, and the exhaust that carries gases out.</p>
+<div class="article-scroll">
+<div class="article-scroll__copy">
+<h3>Engine</h3>
+<div class="article-pair">
+  <div class="article-pair__copy">
+<p>Having 10 cylinders gives the LFA a head start when it comes to sound. More cylinders mean less time between firings at a given engine speed. Think of a drummer tapping out a beat: the more taps they squeeze into the same amount of time, the less you hear each tap as a separate event and the more they begin to blend into a continuous roll.</p>
+<p>An engine works in a similar way. Each firing cylinder produces a pulse, and at the same engine speed, a V10 produces more pulses than a four-cylinder engine. Those pulses come closer together, helping create a smoother, more continuous sound.</p>
+<p>But the number of pulses or beats is just one part of the story. Imagine the drummer playing the same number of taps, first with a consistent gap between each one, and then with the taps unevenly spaced. The first rhythm sounds steady, while the second has more of a gallop.</p>
+<p>In the LFA’s V10, the cylinders are arranged in two banks, or rows, set 72° apart. Together with the crankshaft design and firing order, that layout lets the cylinders fire at even intervals, with one pulse every 72° of crankshaft rotation.</p>
+<div class="lfa-visual-placement blog-animation" id="lfa-visual-p3">
+      <style>
+        #lfa-visual-p3 { width: min(100%, 30rem); }
+        #lfa-visual-p3 .plot { fill: var(--diagram-ink); font-size: 13px; }
+        #lfa-visual-p3 .axis { fill: none; stroke: var(--diagram-muted); }
+      </style>
+      <figure class="fire720">
+        <svg class="plot" viewBox="0 0 360 142" role="img" aria-labelledby="fire720-title fire720-desc">
+          <title id="fire720-title">Firing events over two crankshaft turns</title>
+          <desc id="fire720-desc">At equal engine speed, the four-cylinder fires every 180 degrees and the V10 fires every 72 degrees. Both fire at zero and 360 degrees. The 720-degree endpoint starts the next cycle.</desc>
+          <text x="16" y="16">Four-cylinder</text>
+          <text x="16" y="62">V10</text>
+          <path class="axis" d="M16 33H344 M16 79H344 M16 103H344 M16 100v6 M180 100v6 M344 100v6"/>
+          <path stroke="var(--diagram-highlight)" stroke-width="4" d="M16 26v14 M98 26v14 M180 26v14 M262 26v14"/>
+          <path stroke="var(--diagram-accent)" stroke-width="4" d="M16 72v14 M48.8 72v14 M81.6 72v14 M114.4 72v14 M147.2 72v14 M180 72v14 M212.8 72v14 M245.6 72v14 M278.4 72v14 M311.2 72v14"/>
+          <text x="16" y="122" text-anchor="middle">0°</text>
+          <text x="180" y="122" text-anchor="middle">360°</text>
+          <text x="344" y="122" text-anchor="middle">720°</text>
+          <text x="180" y="139" text-anchor="middle">Crankshaft angle</text>
+        </svg>
+      </figure>
+    </div>
+<p>The firing intervals are constrained by the angle between the banks in a V-engine like this. With the banks set 90° apart, the firings would be unevenly spaced with this kind of crankshaft layout. With a 72° angle in a V10, the firings can be spaced perfectly evenly. Apparently, Lexus chose this bank angle primarily to meet its even-firing requirements and get the noise it wanted.</p>
+<div class="lfa-visual-placement blog-animation" id="lfa-visual-p4">
+      <style>
+        #lfa-visual-p4 { width: min(100%, 30rem); }
+        #lfa-visual-p4 .plot { fill: var(--diagram-ink); font-size: 13px; }
+      </style>
+      <figure>
+        <svg class="plot" viewBox="0 0 360 146" role="img" aria-labelledby="v10-title v10-desc">
+          <title id="v10-title">V10 firing rhythm at 72° and 90°</title>
+          <desc id="v10-desc">With shared crankpins, the 72° V10 fires at even intervals. At 90°, the gaps alternate between longer and shorter intervals. Both traces show ten firings over two crankshaft turns.</desc>
+          <defs>
+            <g id="v10-bank">
+              <path d="M-8 -16 L-10 -52 H10 L8 -16 Z" fill="var(--diagram-highlight)" stroke="var(--diagram-part)" stroke-width="2"/>
+              <path d="M-12 -55H12V-50H-12Z" fill="var(--diagram-part)"/>
+              <path d="M0 -46V0" stroke="var(--diagram-muted)" stroke-dasharray="3 3"/>
+            </g>
+            <g id="v10-crank">
+              <circle r="8" fill="var(--diagram-part)" stroke="var(--diagram-ink)"/>
+              <circle r="2" fill="var(--diagram-ink)"/>
+            </g>
+          </defs>
+          <path d="M180 6V123 M10 106H170 M190 106H350" fill="none" stroke="var(--diagram-muted)"/>
+          <text x="90" y="16" text-anchor="middle" font-weight="700">72°</text>
+          <text x="270" y="16" text-anchor="middle" font-weight="700">90°</text>
+          <g transform="translate(90 74)">
+            <use href="#v10-bank" transform="rotate(-36)"/>
+            <use href="#v10-bank" transform="rotate(36)"/>
+            <use href="#v10-crank"/>
+          </g>
+          <g transform="translate(270 74)">
+            <use href="#v10-bank" transform="rotate(-45)"/>
+            <use href="#v10-bank" transform="rotate(45)"/>
+            <use href="#v10-crank"/>
+          </g>
+          <g fill="none" stroke="var(--diagram-accent)" stroke-width="2.5">
+            <path d="M18 106v-14 M34 106v-14 M50 106v-14 M66 106v-14 M82 106v-14 M98 106v-14 M114 106v-14 M130 106v-14 M146 106v-14 M162 106v-14"/>
+            <path d="M198 106v-14 M218 106v-14 M230 106v-14 M250 106v-14 M262 106v-14 M282 106v-14 M294 106v-14 M314 106v-14 M326 106v-14 M346 106v-14"/>
+          </g>
+          <text x="90" y="125" text-anchor="middle">Even firing</text>
+          <text x="270" y="125" text-anchor="middle">Uneven firing</text>
+        </svg>
+      </figure>
+    </div>
+<p>The 10-cylinder layout, lightweight titanium components and low-friction design also helped the engine rev to 9,000 RPM in a fraction of a second. That helped amplify the sound and made the engine feel responsive.</p>
+  </div>
+</div>
+<h3>Intake System</h3>
+<div class="article-pair">
+  <div class="article-pair__copy">
+<p>Yamaha's music division tackled the roughness I mentioned earlier. They designed the intake piping to give the sound a rougher, denser character at higher RPMs.</p>
+<p>They carefully shaped the walls of the intake manifold, which distributes air to the cylinders, and used valves to regulate airflow at low and high engine speeds. Equal-length pipes running from the air filters to each of the 10 cylinders also helped shape the intake noise.</p>
+<div class="lfa-visual-placement blog-animation" id="lfa-visual-intake">
+  <figure>
+    <img src='assets/fig-01-intake.png' alt='The two curved intake pipes of a Lexus LFA V10' style='display:block;width:100%;height:auto'>
+  </figure>
+  <p class="figure__src label" data-reading-time-exclude>Image source: <a href="#source-9">[9]</a></p>
+</div>
+<p>They also piped sound from the engine bay into the passenger cabin through cleverly positioned, literal holes in the chassis.</p>
+<div class="lfa-visual-placement blog-animation" id="lfa-visual-cabin"><figure class='lfa-intake' aria-labelledby='lfa-intake-title'>
+<style>
+.lfa-intake{margin:0;color:var(--primary);font-family:var(--body)}
+.lfa-intake figcaption{margin:0 0 .75rem;font:700 1.25rem/1.2 var(--font-display,var(--display,system-ui)),sans-serif;text-transform:uppercase;letter-spacing:.025em}
+.lfa-intake fieldset{min-width:0;margin:0;padding:0;border:0}
+.lfa-intake legend{padding:0;margin-bottom:.35rem;font-size:.875rem}
+.lfa-intake input{width:1rem;height:1rem;margin:0 .25rem 0 0;vertical-align:middle;accent-color:var(--accent)}
+.lfa-intake label{display:inline-block;margin-right:.65rem;padding:.45rem .15rem;vertical-align:middle;cursor:pointer;font-weight:600}
+.lfa-intake input:focus-visible+label{outline:2px solid currentColor;outline-offset:2px}
+.lfa-intake svg{display:block;width:100%;height:auto;margin:.5rem 0;background:transparent;border-block:1px solid var(--line)}
+.lfa-intake .route{display:inline}
+</style>
+<figcaption class='blog-animation__title' id='lfa-intake-title'>Intake sound</figcaption>
+<svg viewBox='25 23 625 292' role='img' aria-labelledby='lfa-svg-title lfa-svg-desc' xmlns='http://www.w3.org/2000/svg'>
+<title id='lfa-svg-title'>Intake sound routes in side view</title><desc id='lfa-svg-desc'>Sound from the surge tank follows upper and lower paths into the cabin toward the seated driver.</desc>
+<g stroke-linejoin='round' stroke-linecap='round'>
+<path fill='var(--diagram-surface)' d='M43 165 Q135 133 232 128 L275 126 Q327 113 407 70 Q469 36 560 38 L640 38 V305 H43Z'/>
+<path fill='var(--diagram-part)' d='M99 181 L112 168 H252 L260 179 L254 188 L260 194 L255 206 L260 211 L254 224 H271 V282 H279 V301 H216 L209 292 H176 L169 298 H149 L139 286 H128 L119 275 H76 V266 L94 260 H80 V247 H103Z'/>
+<path fill='var(--diagram-part)' d='M436 307 Q427 269 448 247 Q458 235 488 245 Q530 258 553 239 Q576 204 600 147 Q621 97 639 94 V168 Q612 236 592 307Z'/>
+<g fill='var(--diagram-highlight)'><path d='M561 97 Q561 77 575 71 Q597 61 612 77 Q627 95 612 111 L601 123 Q597 132 607 145 Q617 163 602 190 L568 253 Q560 271 542 269 L457 249 L405 285 L397 301 Q392 305 378 301 L346 296 Q337 293 343 285 L373 285 L430 221 Q439 209 454 212 L519 229 L542 185 Q557 152 571 133 L574 123 L565 122 Q560 121 561 113 L556 109Z'/><path d='M583 153 Q594 154 592 167 Q587 187 551 195 L480 178 L453 168 Q444 161 451 157 L480 164 L544 175Z' fill='var(--diagram-highlight)'/></g>
+<g fill='none' stroke='var(--diagram-part)' stroke-width='2.6'><path d='M43 165 Q136 132 232 128 L275 126 Q331 110 408 69 Q477 33 640 38'/><path d='M43 307 L66 308 C43 258 67 179 119 171 C185 157 226 183 235 244 Q243 281 222 307 H640'/></g>
+<g fill='var(--diagram-highlight)' stroke='var(--diagram-part)' stroke-width='3'><path d='M113 162 V155 Q116 140 151 139 Q183 135 216 141 L257 148 V162Z' fill='var(--diagram-highlight)'/><path d='M264 142 V136 Q265 133 270 135 L276 136 Q277 126 293 126 L296 130 Q285 131 284 140Z'/><path d='M306 138 Q327 137 339 144 L340 168 H334 L333 148 L305 143Z'/><path d='M264 166 L270 169 L272 178 L328 194 Q335 195 333 207 H327 V200 L268 184 Q263 182 264 166Z'/><path d='M334 307 V205 Q334 199 341 199 V307Z'/><path d='M363 166 H371 V207 H363Z' fill='var(--diagram-part)'/></g>
+<path d='M144 111 L155 145' stroke='var(--diagram-muted)' stroke-width='1.8'/><text x='81' y='106' fill='var(--diagram-ink)' font-family='var(--display)' font-size='22' font-weight='600'>Surge tank</text>
+<g class='route upper'><path class='trace' pathLength='1' d='M296 144 Q338 108 393 108' fill='none' stroke='var(--diagram-accent)' stroke-width='8'/><path class='tip' d='M384 92 L408 109 L384 124Z' fill='var(--diagram-accent)'/></g>
+<g class='route lower'><path class='trace' pathLength='1' d='M265 157 Q305 180 350 184' fill='none' stroke='var(--diagram-accent)' stroke-width='7'/><path d='M344 170 L362 185 L343 198Z' fill='var(--diagram-accent)'/><path class='trace' style='animation-delay:.65s' pathLength='1' d='M356 207 Q338 233 377 235 L439 236' fill='none' stroke='var(--diagram-accent)' stroke-width='11'/><path class='tip' style='animation-delay:1.24s' d='M431 219 L454 236 L431 254Z' fill='var(--diagram-accent)'/></g>
+</g></svg>
+</figure><p class="figure__src label" data-reading-time-exclude>Redrawn from: <a href="#source-10">[10]</a></p></div>
+  </div>
+</div>
+<h3>Exhaust System</h3>
+<div class="article-pair">
+  <div class="article-pair__copy">
+<p>Contrary to popular belief, Yamaha played no role in the exhaust. It was tuned by Sango, which makes exhausts for many other Toyota and Lexus cars.</p>
+<p>At the time, Sango was researching which resonances people find pleasing. And they decided that the most brilliant musical instrument is… well, a human.</p>
+<p>They analysed the harmonics of a Soprano singer, the higher tones that give a note its character, and tried to imitate that sound in the LFA's exhaust system.</p>
+<p>Equal-length pipes are a popular approach in exhaust design. They help keep the sound pulses evenly spaced, giving a strong, uniform sound.</p>
+<p>Ironically, the LFA's exhaust pipes weren't exactly equal in length! There was no way to route them in the space available without a very slight difference in the overall length of the pipes from the left and right banks.</p>
+<p>The engineers quickly realised that this small difference helped shape the sound we know. The slight delay between the two pipes meant their sound waves overlapped just a little, giving the exhaust something closer to an animal's cry than an angry shout. The engineers kept the design and worked to perfect that sad-sounding howl by tweaking other components.</p>
+<div class="lfa-visual-placement blog-animation" id="lfa-visual-waves">
+  <style>
+    #lfa-visual-waves { width: min(100%, 30rem); }
+    #lfa-visual-waves svg { max-height: none; }
+  </style>
+  <figure>
+    <svg viewBox="0 0 360 207" role="img" aria-labelledby="ea-title ea-desc">
+      <title id="ea-title">Exhaust sound pressure over time</title>
+      <desc id="ea-desc">The two waves overlap for equal paths. For slightly unequal paths, the dashed wave arrives later than the solid wave.</desc>
+      <defs>
+        <path id="ea-wave" d="M25 51 q13 -38 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0"/>
+        <path id="ea-axes" d="M18 29V76H349m-6 -3 6 3 -6 3"/>
+      </defs>
+      <g fill="none" stroke="var(--diagram-muted)">
+        <use href="#ea-axes"/>
+        <use href="#ea-axes" y="106"/>
+      </g>
+      <g fill="none" stroke="var(--diagram-highlight)" stroke-width="3">
+        <use href="#ea-wave"/>
+        <use href="#ea-wave" y="106"/>
+      </g>
+      <g fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" stroke-dasharray="5 4">
+        <use href="#ea-wave"/>
+        <use href="#ea-wave" x="9" y="106"/>
+      </g>
+      <g fill="var(--diagram-ink)" font-size="13">
+        <text x="18" y="17" font-weight="700">Equal paths</text>
+        <text x="18" y="123" font-weight="700">Slightly unequal paths</text>
+      </g>
+    </svg>
+  </figure>
+  <p class="figure__src label" data-reading-time-exclude>Reference: <a href="#source-5">[5]</a></p>
+</div>
+<p>The muffler, also called the silencer, controls the sound of the exhaust. It was tuned for a deep note at low engine speeds and a high-pitched note as the RPMs climbed. Below a certain engine speed, the valves in the muffler stayed closed, routing exhaust gases through several small chambers that cut down on unwanted frequencies. When the valves opened, the gases passed through a single chamber, giving a high-pitch shriek.</p>
+<div class="lfa-visual-placement blog-animation" id="lfa-visual-muffler">
+  <style>
+    #lfa-visual-muffler {
+      width: min(100%, 30rem);
+      --valve-closed: var(--accent);
+      --valve-open: var(--neutral);
+    }
+    #lfa-visual-muffler .muffler-photo { position: relative; }
+    #lfa-visual-muffler img { display: block; width: 100%; height: auto; }
+    #lfa-visual-muffler .muffler-flow {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #lfa-visual-muffler .closed { color: var(--valve-closed); }
+    #lfa-visual-muffler .open { color: var(--valve-open); }
+    #lfa-visual-muffler .flow-pulses {
+      stroke: #fff;
+      stroke-width: 1.5;
+      stroke-dasharray: 4 14;
+      animation: muffler-flow 800ms linear infinite;
+    }
+    @keyframes muffler-flow { to { stroke-dashoffset: -18; } }
+    #lfa-visual-muffler figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1rem;
+    }
+    #lfa-visual-muffler .flow-key {
+      display: inline-flex;
+      align-items: center;
+      gap: .45em;
+    }
+    #lfa-visual-muffler .flow-key::before {
+      content: "";
+      width: 1.15em;
+      height: 3px;
+      background: currentColor;
+    }
+    #lfa-visual-muffler .flow-key.open::before { outline: 1px solid var(--secondary); }
+    #lfa-visual-muffler .flow-key span { color: var(--primary); }
+  </style>
+  <figure>
+    <div class="muffler-photo">
+      <img src="assets/fig-02-exhaust.png" width="359" height="340" alt="Muffler with a shared inlet, a curved closed-valve route to the left outlet, and a shorter open-valve route to the right outlet.">
+      <svg class="muffler-flow" viewBox="0 0 359 340" aria-hidden="true">
+        <defs>
+          <path id="muffler-inlet" d="M179 22V165"/>
+          <path id="muffler-closed" d="M179 165H84a10 10 0 0 0 0 20h83q11 0 11 11t-11 11H83v8q0 12 12 12h52q11 0 11 12v4"/>
+          <path id="muffler-open" d="M179 165h36q12 0 12 12v18q0 13-13 13t-13 15v11"/>
+        </defs>
+        <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <g class="closed" stroke="currentColor">
+            <use href="#muffler-inlet"/>
+            <use href="#muffler-closed"/>
+            <path d="M174 160l5 5 5-5M159 180l5 5-5 5M88 202l-5 5 5 5M153 238l5 5 5-5"/>
+          </g>
+          <g class="open" stroke="currentColor">
+            <use href="#muffler-open"/>
+            <path d="M196 229l5 5 5-5"/>
+          </g>
+          <g class="flow-pulses">
+            <use href="#muffler-inlet"/>
+            <use href="#muffler-closed"/>
+            <use href="#muffler-open"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <figcaption>
+      <span class="flow-key closed"><span>Above 3,000 rpm / Valve open</span></span>
+      <span class="flow-key open"><span>Above 3,000 rpm · Valve open</span></span>
+    </figcaption>
+  </figure>
+  <p class="figure__src label" data-reading-time-exclude>Source: <a href="#source-11">[11]</a></p>
+</div>
+<p>And in case you’re wondering, the lower third exhaust pipe was there just to filter out unwanted frequencies from the two main pipes above it.</p>
+  </div>
+</div>
+</div>
+<div class="article-visuals"></div>
+</div>
+</div></section>
+<section class="section"><h2>My Take</h2><div class="prose"><p>I respect the work the engineers put in, and I could listen to the LFA V10 all day. Still, I've never felt anything special about the LFA. Apart from the sound, there's little to write home about when I compare with its well-known European rivals.</p>
+<p>The engine itself wasn't the most powerful of the lot, and the car couldn't match the overall desirability of its competitors. Lexus even struggled to sell all 500 units (which aren't that many to begin with). The last one sold in 2023, even though it was built in 2012! And every car sold at a net loss to the company.</p>
+<p>Today, there's no denying how desirable LFAs are, still largely because of that engine note. Collectors now trade them for three times what they originally cost. The reason is quite obvious: we haven't seen an engine tuned like this since the LFA, and we probably won't see one again. Holding on to one is the only way to remind yourself of a wonderful and bittersweet chapter in the history of Lexus and the automotive industry.</p></div></section>
+    <section class="section sources" data-reading-time-exclude><h2>Sources</h2><ol>
+<li id="source-1"><a href="https://carbuzz.com/what-the-lexus-lfa-taught-lexus-best-sounding-v8-coupe/" target="_blank" rel="noopener">What The Lexus LFA Taught Lexus&#x27; Best-Sounding V8 Coupe</a></li>
+<li id="source-2"><a href="https://www.hotcars.com/the-naturally-aspirated-engine-that-turned-9500-rpm-into-an-art-form/" target="_blank" rel="noopener">The Naturally Aspirated Engine That Turned 9,500 RPM Into An Art Form</a></li>
+<li id="source-3"><a href="https://www.youtube.com/@maisteer/" target="_blank" rel="noopener">Maisteer - YouTube</a></li>
+<li id="source-4"><a href="https://www.instagram.com/hagerty" target="_blank" rel="noopener">Hagerty (@hagerty) • Instagram photos and videos</a></li>
+<li id="source-5"><a href="https://www.jalopnik.com/2070065/lexus-lfa-exhaust-note-physics/" target="_blank" rel="noopener">The Physics That Makes The Lexus LFA&#x27;s Exhaust Note So Special</a></li>
+<li id="source-6"><a href="https://www.linkedin.com/pulse/last-one-sold-eleven-years-after-production-ended-autobahn-alpha-kllcc/" target="_blank" rel="noopener">The Last One Sold Eleven Years After Production Ended</a></li>
+<li id="source-7"><a href="https://toyotatimes.jp/en/series/sound/004_1.html" target="_blank" rel="noopener">The Specially Designed V10 Harmonies That Have Echoed Down the Years</a></li>
+<li id="source-8"><a href="https://media.lexus.co.uk/sounds-spectacular/" target="_blank" rel="noopener">Sounds Spectacular - Lexus Media Site</a></li>
+<li id="source-9"><a href="https://www.whichcar.com.au/features/atmo-heroes-the-lexus-v10" target="_blank" rel="noopener">How Lexus built the best sounding engine of the last decade</a></li>
+<li id="source-10"><a href="https://archive.yamaha.com/en/news_release/2009/20091021.html" target="_blank" rel="noopener">Yamaha Creates Acoustic Design for Engine of the Lexus LFA Super Sports Car</a></li>
+<li id="source-11"><a href="https://rogmotorsport.com/de/products/auspuff-lexus-lfa-v10?srsltid=AY6E960nqxnZNr4p2jHYO35WrTxZBd-OtK3Z0L08lnZWyCjkta9lSAsX" target="_blank" rel="noopener">Lexus LFA V10 Valved Exhaust System</a></li>
+<li id="source-12"><a href="https://sportscardigest.com/car-of-the-day-2012-lexus-lfa/" target="_blank" rel="noopener">Car Of The Day: 2012 Lexus LFA</a></li>
+</ol></section>
+    <!-- CUSTOM START -->
+<style>.lfa-visual-placement.lfa-offscreen * {animation-play-state:paused!important}</style>
+<script>
+(() => {
+  const anchors = [
+    ['p3', 'one pulse every 72'],
+    ['p4', 'The firing intervals are constrained'],
+    ['intake', 'Equal-length pipes running from the air filters'],
+    ['cabin', 'They also piped sound'],
+    ['waves', 'The engineers quickly realised that this small difference'],
+    ['muffler', 'The muffler, also called the silencer'],
+  ];
+  const paragraphs = [...document.querySelectorAll('.article-pair__copy > p')];
+  const wide = matchMedia('(min-width: 901px)');
+  const panel = document.querySelector('.article-visuals');
+  const layout = panel.closest('.article-scroll');
+  let useStickyPanel = false;
+  const stages = anchors.map(([id, text]) => ({
+    figure: document.getElementById('lfa-visual-' + id),
+    paragraph: paragraphs.find(node => node.textContent.includes(text)),
+  })).filter(({ figure, paragraph }) => figure && paragraph);
+  const groups = [...document.querySelectorAll('.article-pair')].map(section => {
+    const group = document.createElement('div');
+    group.className = 'article-visual-group';
+    group.hidden = true;
+    panel.append(group);
+    return {
+      group,
+      heading: section.previousElementSibling,
+      stages: stages.filter(({ paragraph }) => section.contains(paragraph)),
+    };
+  });
+  let current = null;
+  let frame = 0;
+
+  function updateFigure() {
+    frame = 0;
+    if (!useStickyPanel || !groups.length) return;
+    const readingLine = innerHeight * 0.45;
+    let active = groups[0].group;
+    for (const { group, heading } of groups) {
+      if (heading.getBoundingClientRect().top > readingLine) break;
+      active = group;
+    }
+    if (active === current) return;
+    for (const { group } of groups) group.hidden = group !== active;
+    panel.scrollTop = 0;
+    current = active;
+  }
+
+  function scheduleUpdate() {
+    if (useStickyPanel && !frame) frame = requestAnimationFrame(updateFigure);
+  }
+
+  function placeFigures() {
+    useStickyPanel = wide.matches && getComputedStyle(panel).display !== 'none';
+    layout.classList.toggle('has-sticky-visuals', useStickyPanel);
+    current = null;
+    for (const { group, stages } of groups) {
+      for (const { figure, paragraph } of stages) {
+        if (useStickyPanel) group.append(figure);
+        else paragraph.after(figure);
+      }
+    }
+    updateFigure();
+  }
+
+  placeFigures();
+  wide.addEventListener('change', placeFigures);
+  addEventListener('scroll', scheduleUpdate, { passive: true });
+  addEventListener('resize', () => {
+    const panelAvailable = wide.matches && getComputedStyle(panel).display !== 'none';
+    if (panelAvailable !== useStickyPanel) placeFigures();
+    else scheduleUpdate();
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle('lfa-offscreen', !entry.isIntersecting));
+    });
+    document.querySelectorAll('.lfa-visual-placement').forEach(figure => observer.observe(figure));
+  }
+})();
+</script><!-- CUSTOM END -->
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="label linkedin" href="https://www.linkedin.com/in/bhavyaparekh919/">Connect with me on LinkedIn</a>
+      <span class="label">Webpage theme design from <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a></span>
+    </div>
+  </footer>
+</body>
+</html>
