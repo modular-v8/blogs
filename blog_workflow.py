@@ -143,12 +143,16 @@ def eligible_sections(draft):
     if len(set(sections)) != len(sections):
         raise ValueError("Give each visual section and subsection a unique heading.")
     return sections
+def animation_guide():
+    return (ROOT / "ANIMATION_GUIDE.md").read_text(encoding="utf-8").strip()
+
+
 def get_visual(folder, record):
     if "visual" in record["steps"] and record["steps"]["visual"].get("status")=="success": return record["steps"]["visual"]["result"]
     draft=(folder/"Draft.md").read_text(encoding="utf-8-sig")
     assets=[]
     if (folder/"assets").exists(): assets=[f"assets/{p.name}" for p in (folder/"assets").iterdir() if p.is_file() and p.name.casefold()!="post image.png"]
-    guide=(ROOT/"index.template.html").read_text(encoding="utf-8")
+    guide = animation_guide()
     excludes = [record["original"]] if record.get("original") else []
     context={"draft":draft,"sections":eligible_sections(draft),"assets":assets,"animation_guide":guide,"brief":brief(folder/"Draft.md","visual",excludes)}
     result=workers.run_role("visual",context)
@@ -319,6 +323,7 @@ def render_and_review(folder, record, markup=None):
     state.save(record)
 def workflow_inputs(folder):
     paths=[folder/"Draft.md",folder/"spec.md",folder/"publish.json",ROOT/"blog-style.json",ROOT/"index.template.html"]
+    paths.append(ROOT / "ANIMATION_GUIDE.md")
     paths.extend([ROOT / "linkedin-context.json", ROOT / "antipatterns.md"])
     paths.extend(workers.role_files())
     if (folder/"assets").is_dir(): paths.extend(p for p in (folder/"assets").iterdir() if p.is_file())
@@ -473,12 +478,28 @@ def advance(folder, record):
     report(record, card, proposals)
 class FragmentCheck(HTMLParser):
     VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
-    def __init__(self): super().__init__(); self.stack=[]; self.errors=[]
+    PAINT = re.compile(r"(?:none|currentColor|inherit|transparent|var\(--diagram-(?:ink|muted|surface|accent|part|highlight)\)|url\(#[\w-]+\))", re.I)
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.errors = []
+        self.roots = []
+
     def handle_starttag(self,tag,attrs):
         values=dict(attrs)
-        if tag in {"script","iframe","object","embed","base","form"}: self.errors.append(f"forbidden element <{tag}>")
+        if not self.stack:
+            self.roots.append(tag)
+        if tag in {"script","style","iframe","object","embed","base","form","link","font","foreignobject"}:
+            self.errors.append(f"forbidden element <{tag}>")
         if any(name.startswith("on") for name in values): self.errors.append(f"event handler on <{tag}>")
         if "src" in values: self.errors.append(f"external or local src attribute on <{tag}>")
+        if any(name.startswith("font-") or name in {"style", "font", "bgcolor", "background", "color"}
+               for name in values):
+            self.errors.append(f"use the shared animation styles for <{tag}>")
+        for name in ("fill", "stroke", "stop-color", "flood-color"):
+            if name in values and not self.PAINT.fullmatch(values[name] or ""):
+                self.errors.append(f"use a shared diagram color for {name} on <{tag}>")
         if any(value and not value.startswith("#") for name, value in attrs if name in {"href", "xlink:href"}):
             self.errors.append("nonlocal link or asset")
         if tag not in self.VOID: self.stack.append(tag)
@@ -487,9 +508,22 @@ class FragmentCheck(HTMLParser):
         if not self.stack or self.stack[-1]!=tag: self.errors.append(f"unbalanced </{tag}>")
         else: self.stack.pop()
 
+
+def animation_markup(proposal_id, fragment):
+    checker = FragmentCheck()
+    checker.feed(fragment)
+    checker.close()
+    if checker.errors or checker.stack or checker.roots != ["figure"]:
+        issues = checker.errors or checker.stack or ["expected one outer figure"]
+        raise ValueError(f"Approved animation {proposal_id} failed the shared figure format: {'; '.join(issues)}")
+    markup = re.sub(r"""\sxmlns=(["'])http://www\.w3\.org/(?:2000/svg|1999/xlink)\1""", "", fragment)
+    if re.search(r"(?:url\s*\((?!#[\w-]+\))|@import|https?://|javascript:|data:)", markup, re.I):
+        raise ValueError(f"Approved animation {proposal_id} contains an unsupported URL or import.")
+    return f'<div class="blog-animation">\n{fragment}\n</div>'
+
 def implement_approved(folder, record, proposals, approved):
     draft=(folder/"Draft.md").read_text(encoding="utf-8-sig")
-    guide=(ROOT/"index.template.html").read_text(encoding="utf-8")
+    guide = animation_guide()
     chunks=[]
     for proposal_id in approved:
         proposal=proposals[int(proposal_id[1:])-1]
@@ -497,7 +531,8 @@ def implement_approved(folder, record, proposals, approved):
         section_slug = f"{record['id'].split('-')[-1].upper()}{proposal_id}"
         if previous.get("status") == "success":
             if previous.get("html"):
-                chunks.append(f"<!-- workflow-visual {section_slug} START -->\n{previous['html']}\n<!-- workflow-visual {section_slug} END -->")
+                markup = animation_markup(proposal_id, previous["html"])
+                chunks.append(f"<!-- workflow-visual {section_slug} START -->\n{markup}\n<!-- workflow-visual {section_slug} END -->")
             continue
         if proposal["type"]=="Image":
             config,_=card_from_config(folder)
@@ -528,11 +563,8 @@ def implement_approved(folder, record, proposals, approved):
         except Exception as exc:
             record["steps"].setdefault("implementation",{})[proposal_id]={"status":"failed","reason":str(exc)}; state.save(record); raise
         fragment=result["html"]
-        check=FragmentCheck(); check.feed(fragment); check.close()
-        if check.errors or check.stack: raise ValueError(f"Approved animation {proposal_id} failed markup validation: {check.errors or check.stack}")
-        if re.search(r"(?:url\s*\(|@import|https?://|javascript:|data:)", fragment, re.I):
-            raise ValueError(f"Approved animation {proposal_id} contains an unsupported URL or import.")
-        chunks.append(f"<!-- workflow-visual {section_slug} START -->\n{fragment}\n<!-- workflow-visual {section_slug} END -->")
+        markup = animation_markup(proposal_id, fragment)
+        chunks.append(f"<!-- workflow-visual {section_slug} START -->\n{markup}\n<!-- workflow-visual {section_slug} END -->")
         record["steps"].setdefault("implementation",{})[proposal_id]={"status":"success","summary":result["summary"],"html":fragment}
         state.save(record)
     return "\n".join(chunks)

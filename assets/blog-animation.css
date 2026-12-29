@@ -1,0 +1,109 @@
+/* Shared presentation for interactive figures on article pages. */
+.blog-animation {
+  --diagram-ink: var(--primary);
+  --diagram-muted: var(--secondary);
+  --diagram-surface: var(--neutral);
+  --diagram-accent: var(--accent);
+  --diagram-part: #575757;
+  --diagram-highlight: #c6c6c6;
+  width: min(100%, 48rem);
+  margin: clamp(20px, 4vw, 32px) auto;
+  padding: clamp(8px, 2vw, 14px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--primary);
+  font: 400 .95rem/1.5 var(--body);
+}
+
+.blog-animation > figure {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.blog-animation > figure :is(legend, h3, figcaption.blog-animation__title) {
+  margin: 0 0 .65rem;
+  padding: 0;
+  color: var(--primary);
+  font: 700 1.15rem/1.25 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+
+.blog-animation > figure :is(p, figcaption) {
+  color: var(--diagram-highlight);
+  font: 400 .86rem/1.45 var(--body);
+}
+
+.blog-animation > figure > figcaption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.blog-animation > figure :is(button, label, summary) {
+  padding: 7px 10px;
+  border: 1px solid var(--diagram-part);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--primary);
+  font: 500 .8rem/1.25 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  cursor: pointer;
+}
+
+.blog-animation input { accent-color: var(--accent); }
+.blog-animation > figure :is(button[aria-pressed="true"], input:checked + label, label:has(input:checked)) {
+  border-color: var(--accent);
+}
+
+.blog-animation > figure svg:not(svg svg) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(60svh, 36rem);
+  background: transparent;
+  border-color: var(--line);
+}
+
+.blog-animation svg text { font-family: var(--display); }
+.blog-animation__still { display: none; }
+
+.blog-animation .lfa-visual-credit {
+  margin-top: 8px;
+  font: 500 .78rem/1.4 var(--display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.blog-animation .lfa-visual-credit a { color: var(--primary); }
+
+.blog-animation figure.blog-animation__overlay :is(label, figcaption) {
+  background: var(--neutral);
+  color: var(--primary);
+  border-color: var(--line);
+}
+
+.blog-animation figure.blog-animation__overlay label { font: 500 .8rem/1.25 var(--display); }
+.blog-animation figure.blog-animation__overlay figcaption { font: 400 .8rem/1.45 var(--body); }
+
+@media (max-width: 700px) {
+  .blog-animation > figure :is(button, label, summary) { font-size: .76rem; }
+  .blog-animation > figure :is(p, figcaption) { font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-animation *, .blog-animation *::before, .blog-animation *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .blog-animation .blog-animation__motion { display: none; }
+  .blog-animation .blog-animation__still { display: revert; }
+}

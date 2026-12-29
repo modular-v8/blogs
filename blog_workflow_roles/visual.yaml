@@ -6,3 +6,4 @@ instructions: |-
   Copy each heading exactly into section. Give each subsection its own pair. For a parent section with subheadings, base its pair on the parent's own text or shared theme.
   Include placement, what it shows or moves, reader learning, assets or references, preferred option, and relevant precedent.
   Animation must include key states or controls and a still fallback. Return the ideas in the proposals array.
+  Follow animation_guide for each animation. In purpose or references, identify the draft passage it teaches. Use states for an ordered storyboard that names what changes and what stays fixed. State which precedent informs the idea when one fits. Flag technical details that need verification.

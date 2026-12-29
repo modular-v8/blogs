@@ -119,6 +119,9 @@ def prepare_article(folder, config, figures, workflow_html=""):
     rendered, count = render_article(folder / "Draft.md", published=published, figures=figures,
                                      article_title=config.get("article_title"),
                                      source_titles=config.get("source_titles", {}))
+    animation_styles = "../../assets/blog-animation.css"
+    if "blog-animation" in custom and animation_styles not in rendered:
+        rendered = rendered.replace("</head>", f'  <link rel="stylesheet" href="{animation_styles}">\n</head>', 1)
     rendered = rendered.replace("  </main>", "    <!-- CUSTOM START -->" + custom + "<!-- CUSTOM END -->\n  </main>", 1)
     return f"<!-- prepared-blog {digest(rendered)} -->\n{rendered}", count
 
